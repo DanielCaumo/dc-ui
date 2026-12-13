@@ -373,6 +373,26 @@ The package should remain private until it is ready for distribution.
 
 Before the first npm publication, package metadata, exports, build artifacts, dependencies, and licensing must be reviewed.
 
+### 5.5 Styling Distribution
+
+DC-UI supports two styling integration modes:
+
+**Standalone**
+
+- Consumers import `dc-ui/styles.css`.
+- Provides the library's compiled styles without requiring Tailwind CSS.
+- Includes design tokens, base styles and component styles.
+
+**Tailwind CSS Integration**
+
+- Consumers import `dc-ui/tailwind.css` into their Tailwind CSS v4 stylesheet.
+- Exposes DC-UI semantic design tokens as Tailwind theme utilities.
+- Allows consumers to use DC-UI tokens alongside their own Tailwind utilities.
+- Does not require consumers to use DC-UI components.
+
+Both modes share the same design token definitions and component implementation.
+Tailwind CSS is never a mandatory dependency for consumers.
+
 ---
 
 ## 6. Design System and Theming
@@ -560,6 +580,19 @@ Potential capabilities:
 - Export custom CSS Variables.
 
 This is a future capability, not a requirement for the initial release.
+
+### 6.8 Tailwind CSS v4 Integration
+
+Semantic design tokens must be exposed through a dedicated CSS entry point
+using Tailwind CSS v4's `@theme` directive.
+
+The integration must:
+
+- Map semantic CSS variables to Tailwind theme variables.
+- Support runtime theme and appearance changes.
+- Avoid duplicating Tailwind Preflight and base styles.
+- Preserve the same token values used by standalone components.
+- Avoid requiring custom Tailwind plugins or configuration files.
 
 ---
 
