@@ -1,0 +1,78 @@
+@layer components {
+  .dc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .dc-button:focus-visible {
+    outline: 2px solid var(--dc-ui-color-primary);
+    outline-offset: 2px;
+  }
+
+  .dc-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Sizes */
+
+  .dc-button--sm {
+    min-height: 2rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .dc-button--md {
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .dc-button--lg {
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  /* Variants */
+
+  .dc-button--primary {
+    color: white;
+    background-color: var(--dc-ui-color-primary);
+  }
+
+  .dc-button--primary:hover:not(:disabled) {
+    filter: brightness(0.9);
+  }
+
+  .dc-button--secondary {
+    color: white;
+    background-color: var(--dc-ui-color-secondary);
+  }
+
+  .dc-button--secondary:hover:not(:disabled) {
+    filter: brightness(0.9);
+  }
+
+  .dc-button--outline {
+    color: var(--dc-ui-color-primary);
+    background-color: transparent;
+    border-color: var(--dc-ui-color-primary);
+  }
+
+  .dc-button--outline:hover:not(:disabled) {
+    background-color: var(--dc-ui-color-primary);
+    color: white;
+  }
+}

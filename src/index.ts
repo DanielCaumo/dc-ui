@@ -1,4 +1,1 @@
-import "./styles/index.css";
-
-export {};
-
+export * from "./primitives/button";

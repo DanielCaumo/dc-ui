@@ -1,0 +1,18 @@
+@import "./templates/dc-tokens.css";
+@import "../primitives/button/button.css";
+
+@theme inline {
+  --color-primary: var(--dc-ui-color-primary);
+  --color-secondary: var(--dc-ui-color-secondary);
+
+  --color-background: var(--dc-ui-color-background);
+  --color-surface: var(--dc-ui-color-surface);
+
+  --color-text: var(--dc-ui-color-text);
+  --color-border: var(--dc-ui-color-border);
+
+  --color-success: var(--dc-ui-color-success);
+  --color-warning: var(--dc-ui-color-warning);
+  --color-danger: var(--dc-ui-color-danger);
+  --color-info: var(--dc-ui-color-info);
+}
