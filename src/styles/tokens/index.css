@@ -1,10 +1,9 @@
-/* ========================================
- * Design Tokens Entrypoint
- * ======================================== */
+/* Design Tokens Entrypoint */
 
 @import "./colors.css";
-/* @import "./spacing.css"; */
+@import "./spacing.css";
 @import "./typography.css";
+/* @import "./layout.css"; */
 /* @import "./radius.css"; */
 /* @import "./borders.css"; */
 /* @import "./shadows.css"; */
