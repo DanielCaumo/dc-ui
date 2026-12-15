@@ -1,25 +1,16 @@
-/* ========================================
- * Design Tokens
- * ======================================== */
+/* Fonts */
+@import "./fonts/index.css";
 
+/* Design Tokens */
 @import "./tokens/index.css";
 
-/* ========================================
- * Themes
- * ======================================== */
-
+/* Themes */
 @import "./themes/index.css";
 
-/* ========================================
- * Component Styles
- * ======================================== */
-
+/* Component Styles */
 @import "../primitives/button/button.css";
 
-/* ========================================
- * Tailwind Theme Integration
- * ======================================== */
-
+/* Tailwind Theme Integration */
 @theme inline {
   /* Brand & Accent */
   --color-dc-primary: var(--dc-color-primary);
