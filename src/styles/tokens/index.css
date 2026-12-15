@@ -1,0 +1,60 @@
+:root {
+  /* ========================================
+   * Primitive Tokens
+   * ======================================== */
+
+  /* Colors */
+  /* TODO: Define primitive color scales */
+
+  /* Spacing */
+  /* TODO: Define spacing scale */
+
+  /* Typography */
+  /* TODO: Define typography scale */
+
+  /* Radius */
+  /* TODO: Define radius scale */
+
+  /* Shadows */
+  /* TODO: Define shadows */
+
+  /* Breakpoints */
+  /* TODO: Define breakpoints */
+
+  /* ========================================
+   * Semantic Tokens
+   * ======================================== */
+
+  /* Colors */
+  --dc-color-primary: #2563eb;
+  --dc-color-secondary: #64748b;
+
+  --dc-color-background: #ffffff;
+  --dc-color-surface: #f8fafc;
+
+  --dc-color-text: #0f172a;
+  --dc-color-border: #e2e8f0;
+
+  --dc-color-success: #16a34a;
+  --dc-color-warning: #d97706;
+  --dc-color-danger: #dc2626;
+  --dc-color-info: #0284c7;
+
+  /* Spacing */
+  /* TODO: Define semantic spacing tokens if needed */
+
+  /* Typography */
+  /* TODO: Define semantic typography tokens if needed */
+
+  /* Radius */
+  /* TODO: Define semantic radius tokens if needed */
+
+  /* Shadows */
+  /* TODO: Define semantic shadow tokens if needed */
+
+  /* ========================================
+   * Component Tokens
+   * ======================================== */
+
+  /* TODO: Add component-specific tokens only when needed */
+}

@@ -1,4 +1,8 @@
 @layer components {
+  /* ========================================
+   * Base
+   * ======================================== */
+
   .dc-button {
     display: inline-flex;
     align-items: center;
@@ -15,8 +19,12 @@
       color 150ms ease;
   }
 
+  /* ========================================
+   * States
+   * ======================================== */
+
   .dc-button:focus-visible {
-    outline: 2px solid var(--dc-ui-color-primary);
+    outline: 2px solid var(--dc-color-primary);
     outline-offset: 2px;
   }
 
@@ -25,7 +33,9 @@
     cursor: not-allowed;
   }
 
-  /* Sizes */
+  /* ========================================
+   * Sizes
+   * ======================================== */
 
   .dc-button--sm {
     min-height: 2rem;
@@ -45,11 +55,13 @@
     font-size: 1rem;
   }
 
-  /* Variants */
+  /* ========================================
+   * Variants
+   * ======================================== */
 
   .dc-button--primary {
     color: white;
-    background-color: var(--dc-ui-color-primary);
+    background-color: var(--dc-color-primary);
   }
 
   .dc-button--primary:hover:not(:disabled) {
@@ -58,7 +70,7 @@
 
   .dc-button--secondary {
     color: white;
-    background-color: var(--dc-ui-color-secondary);
+    background-color: var(--dc-color-secondary);
   }
 
   .dc-button--secondary:hover:not(:disabled) {
@@ -66,13 +78,13 @@
   }
 
   .dc-button--outline {
-    color: var(--dc-ui-color-primary);
+    color: var(--dc-color-primary);
     background-color: transparent;
-    border-color: var(--dc-ui-color-primary);
+    border-color: var(--dc-color-primary);
   }
 
   .dc-button--outline:hover:not(:disabled) {
-    background-color: var(--dc-ui-color-primary);
+    background-color: var(--dc-color-primary);
     color: white;
   }
 }

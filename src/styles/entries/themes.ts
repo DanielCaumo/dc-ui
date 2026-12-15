@@ -1,1 +1,1 @@
-import "../templates/dc-themes.css";
+import "../themes/index.css";

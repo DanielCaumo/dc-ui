@@ -1,52 +1,84 @@
-# DC-UI — Design Code
+# DC-UI --- Design Code
 
-> A customizable React UI toolkit built around reusable components, behaviors, and interface compositions.
+> A customizable React UI toolkit built around reusable components,
+> behaviors, and interface compositions.
 
 ## 1. Project Overview
 
-**Project:** DC-UI (Design Code)  
-**Package:** `dc-ui`  
-**Type:** React UI Toolkit  
-**Primary Language:** TypeScript  
-**License:** MIT  
-**Package Registry:** npm  
+**Project:** DC-UI (Design Code)\
+**Package:** `dc-ui`\
+**Type:** React UI Toolkit\
+**Primary Language:** TypeScript\
+**License:** MIT\
+**Package Registry:** npm\
 **Repository:** GitHub
 
 ### 1.1 Vision
 
-DC-UI is a React UI toolkit for building consistent applications through reusable, visually complete components, reusable interaction behaviors, and higher-level interface compositions.
+DC-UI is a React UI toolkit for building consistent applications through
+reusable, visually complete components, reusable interaction behaviors,
+and higher-level interface compositions.
 
-Its purpose is not simply to provide building blocks. DC-UI aims to deliver interface solutions that are ready to use, coherent with a shared design system, and maintained as a central product. Consuming applications should be able to adopt these solutions without recreating their visual implementation or maintaining application-specific wrappers solely to apply a brand identity.
+Its purpose is not simply to provide building blocks. DC-UI aims to
+deliver interface solutions that are ready to use, coherent with a
+shared design system, and maintained as a central product. Consuming
+applications should be able to adopt these solutions without recreating
+their visual implementation or maintaining application-specific wrappers
+solely to apply a brand identity.
 
-The toolkit is designed around recurring problems found in real applications. Generic solutions can be extracted, refined, and incorporated into DC-UI so they can evolve centrally and be reused across projects.
+The toolkit is designed around recurring problems found in real
+applications. Generic solutions can be extracted, refined, and
+incorporated into DC-UI so they can evolve centrally and be reused
+across projects.
 
 ### 1.2 Purpose
 
-DC-UI reduces duplicated interface implementation and maintenance across React applications.
+DC-UI reduces duplicated interface implementation and maintenance across
+React applications.
 
 It provides:
 
 - A consistent design system with usable visual defaults.
-- Components with complete, coherent styling rather than unstyled primitives that every application must brand independently.
+- Components with complete, coherent styling rather than unstyled
+  primitives that every application must brand independently.
 - Reusable behaviors that can support different interface solutions.
-- Compositions that solve more complete interface requirements, including complex interactions and state.
-- Customization mechanisms that let consumers adapt the toolkit to their visual identity and application needs.
+- Compositions that solve more complete interface requirements,
+  including complex interactions and state.
+- Customization mechanisms that let consumers adapt the toolkit to
+  their visual identity and application needs.
 
-The consuming application retains ownership of its business rules, data, content, and application-specific workflows. DC-UI owns the generic interface functionality and its default presentation.
+The consuming application retains ownership of its business rules, data,
+content, and application-specific workflows. DC-UI owns the generic
+interface functionality and its default presentation.
 
-Visual customization should primarily happen through design tokens, themes, and supported styling APIs. Consumers should not need to fork or wrap every component simply to apply their brand.
+Visual customization should primarily happen through design tokens,
+themes, and supported styling APIs. Consumers should not need to fork or
+wrap every component simply to apply their brand.
 
 ### 1.3 Core Principles
 
-- **Generic by Default:** Solutions should not depend on specific business domains or application requirements.
-- **Visually Complete by Default:** Components and compositions should provide coherent, usable presentation consistent with the DC-UI design system.
-- **Composable:** Smaller components and behaviors should be combinable into more complex solutions.
-- **Customizable:** Consumers should be able to adapt visual identity, themes, content, and supported presentation details.
-- **Extensible:** Consumers should be able to provide custom content, elements, callbacks, and additional functionality through explicit public APIs.
-- **Reusable:** Solutions should be designed to work across different applications and contexts.
-- **Centrally Maintained:** The official npm package should remain the canonical implementation, allowing improvements and new capabilities to be delivered through package updates.
-- **Backward Compatible Where Possible:** New optional capabilities should preserve existing behavior by default.
-- **Maintainable:** Internal implementation details should remain encapsulated, allowing solutions to evolve without unnecessarily breaking consumer applications.
+- **Generic by Default:** Solutions should not depend on specific
+  business domains or application requirements.
+- **Visually Complete by Default:** Components and compositions should
+  provide coherent, usable presentation consistent with the DC-UI
+  design system.
+- **Composable:** Smaller components and behaviors should be
+  combinable into more complex solutions.
+- **Customizable:** Consumers should be able to adapt visual identity,
+  themes, content, and supported presentation details.
+- **Extensible:** Consumers should be able to provide custom content,
+  elements, callbacks, and additional functionality through explicit
+  public APIs.
+- **Reusable:** Solutions should be designed to work across different
+  applications and contexts.
+- **Centrally Maintained:** The official npm package should remain the
+  canonical implementation, allowing improvements and new capabilities
+  to be delivered through package updates.
+- **Backward Compatible Where Possible:** New optional capabilities
+  should preserve existing behavior by default.
+- **Maintainable:** Internal implementation details should remain
+  encapsulated, allowing solutions to evolve without unnecessarily
+  breaking consumer applications.
 
 ## 2. Core Capabilities
 
@@ -54,14 +86,17 @@ DC-UI is organized around five complementary areas.
 
 ### 2.1 Foundations
 
-The foundational layer provides the design system and visual infrastructure used throughout the toolkit.
+The foundational layer provides the design system and visual
+infrastructure used throughout the toolkit.
 
 Responsibilities:
 
-- Design tokens:
-  -- Primitive tokens define available design values, such as color palettes, spacing scales, sizing scales, and border radius scales.
-  -- Semantic tokens map primitive values to design intentions, such as control, container, and overlay.
-  -- Component tokens define component-specific defaults, preferably referencing semantic tokens.
+- Design tokens: -- Primitive tokens define available design values,
+  such as color palettes, spacing scales, sizing scales, and border
+  radius scales. -- Semantic tokens map primitive values to design
+  intentions, such as control, container, and overlay. -- Component
+  tokens define component-specific defaults, preferably referencing
+  semantic tokens.
 - Typography.
 - Spacing and sizing scales.
 - Border radius.
@@ -71,14 +106,20 @@ Responsibilities:
 - Light and dark appearances.
 - CSS Variables and customization mechanisms.
 
-Foundations provide the visual identity and shared rules that make components and compositions consistent. They should offer useful defaults while allowing consuming applications to adapt the system to their own brand without modifying the underlying component implementations.
+Foundations provide the visual identity and shared rules that make
+components and compositions consistent. They should offer useful
+defaults while allowing consuming applications to adapt the system to
+their own brand without modifying the underlying component
+implementations.
 
-Design Principle
-Global design tokens establish visual consistency by default, while component-level customization allows controlled deviations when needed.
+Design Principle Global design tokens establish visual consistency by
+default, while component-level customization allows controlled
+deviations when needed.
 
 ### 2.2 Primitives
 
-Primitives are the smaller visual building blocks used throughout the toolkit.
+Primitives are the smaller visual building blocks used throughout the
+toolkit.
 
 Examples:
 
@@ -87,11 +128,16 @@ Examples:
 - Spinner.
 - Skeleton.
 
-Primitives should provide a complete default presentation consistent with the DC-UI design system. They are not intended to be a collection of unstyled elements that every consumer must style from scratch.
+Primitives should provide a complete default presentation consistent
+with the DC-UI design system. They are not intended to be a collection
+of unstyled elements that every consumer must style from scratch.
 
 ### 2.3 Components
 
-Components are reusable interface elements that provide standardized presentation and interaction. They may be built from primitives and may rely on internal headless libraries for accessibility and interaction logic.
+Components are reusable interface elements that provide standardized
+presentation and interaction. They may be built from primitives and may
+rely on internal headless libraries for accessibility and interaction
+logic.
 
 Examples:
 
@@ -107,22 +153,33 @@ Examples:
 - Accordion.
 - Tabs.
 
-Components should have consistent public APIs, accessible interaction patterns, and complete visual defaults. Their appearance should be adaptable primarily through tokens, themes, variants, and supported styling APIs. They must remain independent of application-specific business logic.
+Components should have consistent public APIs, accessible interaction
+patterns, and complete visual defaults. Their appearance should be
+adaptable primarily through tokens, themes, variants, and supported
+styling APIs. They must remain independent of application-specific
+business logic.
 
 Component Customization
 
-- Components may expose documented visual props for common customization needs, such as size, variant, and radius.
-- Component props may override default semantic token values for individual instances without changing the global design tokens.
-- Consumers may use className, style, and supported CSS custom properties for more specific customization.
-- Local customization must not require modifying global design tokens or the component implementation.
-  Design Principle
-  Global design tokens establish visual consistency by default, while component-level customization allows controlled deviations when needed.
+- Components may expose documented visual props for common
+  customization needs, such as size, variant, and radius.
+- Component props may override default semantic token values for
+  individual instances without changing the global design tokens.
+- Consumers may use className, style, and supported CSS custom
+  properties for more specific customization.
+- Local customization must not require modifying global design tokens
+  or the component implementation. Design Principle Global design
+  tokens establish visual consistency by default, while
+  component-level customization allows controlled deviations when
+  needed.
 
 ### 2.4 Behaviors
 
-Behaviors provide reusable interaction logic and functionality that can be applied to different interface implementations.
+Behaviors provide reusable interaction logic and functionality that can
+be applied to different interface implementations.
 
-They are not necessarily visual components. A behavior may expose hooks, utilities, state management, or headless interaction mechanisms.
+They are not necessarily visual components. A behavior may expose hooks,
+utilities, state management, or headless interaction mechanisms.
 
 Examples:
 
@@ -135,11 +192,14 @@ Examples:
 - Infinite Scroll.
 - Undo and Redo.
 
-Behaviors should be reusable independently or combined with components and compositions. Whenever possible, their logic should remain independent of visual presentation.
+Behaviors should be reusable independently or combined with components
+and compositions. Whenever possible, their logic should remain
+independent of visual presentation.
 
 ### 2.5 Compositions
 
-Compositions combine components and behaviors into more complete interface solutions.
+Compositions combine components and behaviors into more complete
+interface solutions.
 
 Examples:
 
@@ -150,30 +210,57 @@ Examples:
 - File Explorer.
 - Workflow Builder.
 
-Compositions are an important part of DC-UI's value: they package reusable structure, state, interactions, and default presentation into solutions for recurring interface requirements.
+Compositions are an important part of DC-UI's value: they package
+reusable structure, state, interactions, and default presentation into
+solutions for recurring interface requirements.
 
-They should provide generic functionality without assuming the business meaning of the information they display. For example, a Timeline should handle event organization, ordering, indicators, and presentation structure without knowing whether its events represent orders, deliveries, medical records, or project activities.
+They should provide generic functionality without assuming the business
+meaning of the information they display. For example, a Timeline should
+handle event organization, ordering, indicators, and presentation
+structure without knowing whether its events represent orders,
+deliveries, medical records, or project activities.
 
-Compositions should be visually coherent out of the box while leaving content representation and application-specific meaning under consumer control.
+Compositions should be visually coherent out of the box while leaving
+content representation and application-specific meaning under consumer
+control.
 
 ## 3. Technology Stack
 
 ### 3.1 Core Technologies
 
-| Technology            | Responsibility                                        |
-| --------------------- | ----------------------------------------------------- |
-| React                 | UI rendering and component model                      |
-| TypeScript            | Static typing and public API contracts                |
-| Vite                  | Development environment and production build          |
-| Tailwind CSS v4       | Internal styling infrastructure                       |
-| CSS Variables         | Public design token and theming interface             |
-| Base UI               | Internal headless primitives and complex interactions |
-| pnpm                  | Package management                                    |
-| Vitest                | Testing environment                                   |
-| React Testing Library | Component testing                                     |
-| Storybook             | Component development and documentation               |
-| GitHub Actions        | Continuous integration                                |
-| npm                   | Package distribution                                  |
+---
+
+Technology Responsibility
+
+---
+
+React UI rendering and component model
+
+TypeScript Static typing and public API contracts
+
+Vite Development environment and production build
+
+Tailwind CSS v4 Internal styling infrastructure
+
+CSS Variables Public design token and theming interface
+
+Base UI Internal headless primitives and complex
+interactions
+
+pnpm Package management
+
+Vitest Testing environment
+
+React Testing Component testing
+Library
+
+Storybook Component development and documentation
+
+GitHub Actions Continuous integration
+
+npm Package distribution
+
+---
 
 ### 3.2 React Compatibility
 
@@ -184,13 +271,17 @@ Initial compatibility target:
 - React 18.
 - React 19.
 
-Both packages should also be available as development dependencies for local development and testing.
+Both packages should also be available as development dependencies for
+local development and testing.
 
-The toolkit should remain framework-independent at the application level, targeting React rather than being coupled to Next.js or another specific React framework.
+The toolkit should remain framework-independent at the application
+level, targeting React rather than being coupled to Next.js or another
+specific React framework.
 
 ### 3.3 Base UI
 
-Base UI will be used internally for headless primitives and complex interaction requirements.
+Base UI will be used internally for headless primitives and complex
+interaction requirements.
 
 It may provide foundations for components such as:
 
@@ -201,28 +292,43 @@ It may provide foundations for components such as:
 - Tooltip.
 - Accordion.
 
-Not every component needs to rely on Base UI. Simple visual components can be implemented directly.
+Not every component needs to rely on Base UI. Simple visual components
+can be implemented directly.
 
-Base UI should remain an implementation detail. Its types and internal APIs should not leak unnecessarily into the public DC-UI API.
+Base UI should remain an implementation detail. Its types and internal
+APIs should not leak unnecessarily into the public DC-UI API.
 
-The toolkit should preserve the flexibility to replace internal dependencies without forcing consumers to change their application code.
+The toolkit should preserve the flexibility to replace internal
+dependencies without forcing consumers to change their application code.
 
 ### 3.4 Styling Infrastructure
 
 Tailwind CSS v4 will be used internally.
 
-Consuming applications should not be required to install or configure Tailwind CSS to use DC-UI.
+Consuming applications should not be required to install or configure
+Tailwind CSS to use DC-UI.
 
-The production build should distribute compiled component styles without requiring consuming applications to install or configure Tailwind CSS.
+The production build should distribute compiled component styles without
+requiring consuming applications to install or configure Tailwind CSS.
 
 DC-UI should support two styling integrations:
 
-- **Standalone:** prebuilt styles are provided by DC-UI and work without Tailwind in the consuming application.
-- **Tailwind Integration:** consumers already using Tailwind CSS v4 can integrate DC-UI design tokens with Tailwind utilities while retaining DC-UI's default component styling.
+- **Standalone:** prebuilt styles are provided by DC-UI and work
+  without Tailwind in the consuming application.
+- **Tailwind Integration:** consumers already using Tailwind CSS v4
+  can integrate DC-UI design tokens with Tailwind utilities while
+  retaining DC-UI's default component styling.
 
-The package should not inject styles implicitly when JavaScript components are imported. A dedicated DC-UI CLI should manage the consumer's selected styling mode and generate or update the central stylesheet that includes the styles required by installed DC-UI modules.
+The package should not inject styles implicitly when JavaScript
+components are imported. A dedicated DC-UI CLI should manage the
+consumer's selected styling mode and generate or update the central
+stylesheet that includes the styles required by installed DC-UI modules.
 
-CSS Variables and design tokens will serve as the primary public visual customization interface. Generated library styles and Tailwind integration files are managed by DC-UI and should not be edited directly by consumers; consumer-owned token and theme files are the customization surface.
+CSS Variables and design tokens will serve as the primary public visual
+customization interface. Generated library styles and Tailwind
+integration files are managed by DC-UI and should not be edited directly
+by consumers; consumer-owned token and theme files are the customization
+surface.
 
 ---
 
@@ -230,7 +336,8 @@ CSS Variables and design tokens will serve as the primary public visual customiz
 
 ### 4.1 Architectural Organization
 
-The source code should be organized by responsibility, separating visual components, interaction logic, and higher-level compositions.
+The source code should be organized by responsibility, separating visual
+components, interaction logic, and higher-level compositions.
 
 Proposed structure:
 
@@ -238,10 +345,6 @@ Proposed structure:
 dc-ui/
 ├── src/
 │   ├── foundations/
-│   │   ├── tokens/
-│   │   │   ├── primitive/
-│   │   │   ├── semantic/
-│   │   │   └── component/
 │   │   ├── typography/
 │   │   └── icons/
 │   │
@@ -263,11 +366,19 @@ dc-ui/
 │   │   ├── data-table/
 │   │   └── tree-view/
 │   │
-│   ├── themes/
 │   ├── hooks/
 │   ├── utils/
 │   ├── primitives/
 │   ├── styles/
+│   │   ├── tokens/
+│   │   │   ├── primitives.css
+│   │   │   ├── semantic.css
+│   │   │   ├── components.css
+│   │   │   └── index.css
+│   │   ├── themes/
+│   │   ├── entries/
+│   │   ├── standalone.css
+│   │   └── tailwind.css
 │   └── index.ts
 │
 ├── .storybook/
@@ -277,11 +388,14 @@ dc-ui/
 └── tsconfig.json
 ```
 
-This structure represents the intended architectural direction. Directories should be introduced as their corresponding functionality is implemented.
+This structure represents the intended architectural direction.
+Directories should be introduced as their corresponding functionality is
+implemented.
 
 ### 4.2 Component Architecture
 
-Each component should have its own directory containing its implementation, types, and public entry point.
+Each component should have its own directory containing its
+implementation, types, and public entry point.
 
 Example:
 
@@ -293,7 +407,8 @@ components/
     └── index.ts
 ```
 
-The same organizational principle should be applied to behaviors and compositions where appropriate.
+The same organizational principle should be applied to behaviors and
+compositions where appropriate.
 
 ### 4.3 Separation of Responsibilities
 
@@ -302,26 +417,32 @@ The architecture should maintain clear boundaries:
 - Foundations provide design and styling infrastructure.
 - Components provide reusable visual elements.
 - Behaviors provide reusable interaction logic.
-- Compositions combine these capabilities into complete interface solutions.
+- Compositions combine these capabilities into complete interface
+  solutions.
 - Hooks and utilities provide shared internal functionality.
 
 Avoid unnecessary dependencies between public modules.
 
-Shared internal functionality should live in appropriate internal layers rather than forcing unrelated public modules to depend on each other.
+Shared internal functionality should live in appropriate internal layers
+rather than forcing unrelated public modules to depend on each other.
 
 ### 4.4 Generic Implementations
 
 Solutions should be independent of application-specific business logic.
 
-For example, a Timeline should receive generic event data and allow the consumer to define how each event is rendered.
+For example, a Timeline should receive generic event data and allow the
+consumer to define how each event is rendered.
 
-A Kanban Board should provide column organization, card positioning, and movement mechanisms without assuming what the cards represent.
+A Kanban Board should provide column organization, card positioning, and
+movement mechanisms without assuming what the cards represent.
 
-Application-specific data structures, validation rules, and business processes should remain in the consuming application.
+Application-specific data structures, validation rules, and business
+processes should remain in the consuming application.
 
 ### 4.5 Composability and Extensibility
 
-Public APIs should provide mechanisms for consumers to extend and customize solutions.
+Public APIs should provide mechanisms for consumers to extend and
+customize solutions.
 
 Depending on the solution, these mechanisms may include:
 
@@ -334,7 +455,8 @@ Depending on the solution, these mechanisms may include:
 - Controlled and uncontrolled state.
 - Custom styling and CSS Variables.
 
-The appropriate API should be chosen according to each solution rather than forcing every component into the same abstraction.
+The appropriate API should be chosen according to each solution rather
+than forcing every component into the same abstraction.
 
 ---
 
@@ -348,15 +470,29 @@ The official distribution model is a centrally maintained npm package.
 pnpm add dc-ui
 ```
 
-Consumers use the public APIs exposed by the installed package. The official npm package remains the canonical implementation of DC-UI components, behaviors, and compositions.
+Consumers use the public APIs exposed by the installed package. The
+official npm package remains the canonical implementation of DC-UI
+components, behaviors, and compositions.
 
-This model allows improvements, bug fixes, and new capabilities to be maintained in one place and adopted by consumers through intentional package updates. Updates are not applied automatically: each consuming application controls when it upgrades its dependency and which version it installs.
+This model allows improvements, bug fixes, and new capabilities to be
+maintained in one place and adopted by consumers through intentional
+package updates. Updates are not applied automatically: each consuming
+application controls when it upgrades its dependency and which version
+it installs.
 
-DC-UI should not copy component source code into consuming applications as its default installation strategy. This avoids creating independent copies that gradually diverge and require consumers to manually merge upstream fixes and features.
+DC-UI should not copy component source code into consuming applications
+as its default installation strategy. This avoids creating independent
+copies that gradually diverge and require consumers to manually merge
+upstream fixes and features.
 
-Consumers who need to own or substantially modify the implementation may create a fork of the public repository and install that fork directly, for example through GitHub or a private package registry. A fork is an independent distribution: the consumer becomes responsible for maintaining its modifications and integrating future upstream changes.
+Consumers who need to own or substantially modify the implementation may
+create a fork of the public repository and install that fork directly,
+for example through GitHub or a private package registry. A fork is an
+independent distribution: the consumer becomes responsible for
+maintaining its modifications and integrating future upstream changes.
 
-A future eject or source-copy mechanism is not part of the initial scope.
+A future eject or source-copy mechanism is not part of the initial
+scope.
 
 ### 5.2 Import Strategies
 
@@ -375,21 +511,30 @@ import { Button } from "dc-ui/button";
 import { Dialog } from "dc-ui/dialog";
 ```
 
-Both strategies must reference the same underlying implementation. Consumers should be able to choose their preferred import style without introducing duplicated source code or separate implementations.
+Both strategies must reference the same underlying implementation.
+Consumers should be able to choose their preferred import style without
+introducing duplicated source code or separate implementations.
 
-The same principle should eventually apply to behaviors and compositions.
+The same principle should eventually apply to behaviors and
+compositions.
 
 ### 5.3 Styling Distribution and CLI
 
-JavaScript module selection and stylesheet selection are related but separate concerns. Importing a component should not require a separate CSS import beside every component, and importing the package should not implicitly inject all styles.
+JavaScript module selection and stylesheet selection are related but
+separate concerns. Importing a component should not require a separate
+CSS import beside every component, and importing the package should not
+implicitly inject all styles.
 
-A dedicated CLI should initialize and maintain the styling integration for the consuming application. It should be able to:
+A dedicated CLI should initialize and maintain the styling integration
+for the consuming application. It should be able to:
 
 - Initialize DC-UI styling configuration.
 - Select and add components or compositions.
 - Resolve the styles required by selected modules.
-- Update a central generated stylesheet when modules are added or removed.
-- Keep the generated stylesheet aligned with the installed DC-UI package version.
+- Update a central generated stylesheet when modules are added or
+  removed.
+- Keep the generated stylesheet aligned with the installed DC-UI
+  package version.
 
 Conceptual usage:
 
@@ -400,11 +545,18 @@ pnpm exec dc-ui add kanban-board
 pnpm exec dc-ui remove button
 ```
 
-The CLI should maintain a consumer configuration describing the selected styling mode and modules. The exact configuration format and CLI command design can be defined during implementation.
+The CLI should maintain a consumer configuration describing the selected
+styling mode and modules. The exact configuration format and CLI command
+design can be defined during implementation.
 
-Generated styles should reference the corresponding styles distributed by the installed npm package rather than copying and freezing their contents into the consumer project. This keeps style updates aligned with package updates and avoids maintaining duplicated CSS.
+Generated styles should reference the corresponding styles distributed
+by the installed npm package rather than copying and freezing their
+contents into the consumer project. This keeps style updates aligned
+with package updates and avoids maintaining duplicated CSS.
 
-The CLI must not silently modify application files during package installation. Consumers should explicitly run CLI commands to initialize or update generated styling files.
+The CLI must not silently modify application files during package
+installation. Consumers should explicitly run CLI commands to initialize
+or update generated styling files.
 
 ### 5.4 Styling Modes
 
@@ -422,12 +574,18 @@ DC-UI should initially support two styling modes:
 - Targets consuming applications already using Tailwind CSS v4.
 - Exposes DC-UI semantic tokens as Tailwind theme values/utilities.
 - Retains the default DC-UI component styling.
-- Does not require consumers to rebuild every component using Tailwind classes.
-- Must not duplicate Tailwind's Preflight or base styles unnecessarily.
+- Does not require consumers to rebuild every component using Tailwind
+  classes.
+- Must not duplicate Tailwind's Preflight or base styles
+  unnecessarily.
 
-Both modes should share the same design tokens and visual source of truth. They are alternative integrations and should not be loaded together unless a specific supported use case requires it.
+Both modes should share the same design tokens and visual source of
+truth. They are alternative integrations and should not be loaded
+together unless a specific supported use case requires it.
 
-A fully unstyled mode is not a core requirement. Consumers who want unstyled primitives and full responsibility for presentation can use a headless library such as Base UI directly.
+A fully unstyled mode is not a core requirement. Consumers who want
+unstyled primitives and full responsibility for presentation can use a
+headless library such as Base UI directly.
 
 ### 5.5 Build Configuration
 
@@ -443,7 +601,8 @@ The production build should:
 - Configure package exports for public entry points.
 - Avoid bundling unnecessary development dependencies.
 
-CommonJS is not an initial requirement and can be evaluated later based on consumer needs.
+CommonJS is not an initial requirement and can be evaluated later based
+on consumer needs.
 
 ### 5.6 Tree-Shaking
 
@@ -455,7 +614,9 @@ The package should support JavaScript tree-shaking through:
 - Avoidance of unnecessary side effects.
 - Appropriate `sideEffects` configuration.
 
-CSS selection is managed separately through the DC-UI CLI and generated stylesheet. Tree-shaking behavior should be validated in a real consuming application.
+CSS selection is managed separately through the DC-UI CLI and generated
+stylesheet. Tree-shaking behavior should be validated in a real
+consuming application.
 
 ### 5.7 Package Configuration
 
@@ -471,195 +632,259 @@ Initial package decisions:
 
 The package should remain private until it is ready for distribution.
 
-Before the first npm publication, package metadata, exports, build artifacts, dependencies, and licensing must be reviewed.
+Before the first npm publication, package metadata, exports, build
+artifacts, dependencies, and licensing must be reviewed.
 
 ## 6. Design System and Theming
 
 ### 6.1 Token Architecture
 
-The design system should use three token layers.
+DC-UI uses three conceptual token layers:
+
+1.  Primitive Tokens.
+2.  Semantic Tokens.
+3.  Component Tokens.
+
+Each layer has a distinct responsibility and dependency direction:
+
+```text
+Primitive Tokens
+       |
+       v
+Semantic Tokens
+       |
+       v
+Component Tokens (optional)
+       |
+       v
+DC-UI Components
+```
 
 **Primitive Tokens**
 
-Raw visual values without semantic meaning.
+Primitive tokens define raw design values without assigning contextual
+meaning. Their categories and scales will be defined during the
+implementation of the design foundations.
 
-Examples:
+Examples of possible categories include colors, spacing, typography,
+radius, and shadows. The exact scales, values, and naming details are
+intentionally left for the corresponding implementation tasks.
 
-- Color values.
-- Spacing values.
-- Font sizes.
-- Border radius.
-- Shadows.
-- Border widths.
+Primitive tokens must not depend on semantic or component tokens.
 
 **Semantic Tokens**
 
-Tokens that represent the purpose or role of a visual value.
+Semantic tokens express the purpose or role of a visual value rather
+than its raw value.
 
-Examples:
+Examples include primary, secondary, background, surface, text, border,
+success, warning, danger, and info.
 
-- Primary.
-- Secondary.
-- Background.
-- Surface.
-- Text.
-- Border.
-- Success.
-- Warning.
-- Danger.
-- Info.
+Semantic tokens should reference primitive tokens whenever appropriate.
+They are the primary tokens consumed by DC-UI components.
 
 **Component Tokens**
 
-Tokens that define visual properties specific to individual components.
+Component tokens provide component-specific customization points when
+shared semantic tokens are not sufficient.
+
+Examples may include button background, button radius, or card padding.
+
+Component tokens are optional. Components should consume semantic tokens
+by default and introduce component-specific tokens only when there is a
+clear customization requirement.
+
+Component tokens may reference semantic tokens. The token dependency
+direction must not be reversed.
+
+### 6.2 Token File Organization
+
+The three token layers should be maintained in separate CSS files to
+preserve separation of concerns and support future distribution
+flexibility.
+
+A central token entry point imports the layers in dependency order:
+
+```text
+styles/
+└── tokens/
+    ├── primitives.css
+    ├── semantic.css
+    ├── components.css
+    └── index.css
+```
+
+The `index.css` file is responsible for importing the primitive,
+semantic, and component token files in that order.
+
+This organization may also support future selective distribution of
+token layers. Such distribution must account for dependencies between
+layers and will require corresponding package export and
+styling-distribution decisions. Separate files alone do not guarantee
+that a layer can be consumed independently.
+
+The exact physical organization may evolve during implementation, but
+the separation of responsibilities between the three layers should
+remain.
+
+### 6.3 Naming Conventions
+
+All public DC-UI CSS Custom Properties must use the `--dc-` prefix.
+
+The general naming structure is:
+
+```text
+--dc-{category}-{name}
+```
 
 Examples:
 
-- Button height.
-- Button radius.
-- Button background.
-- Card padding.
-- Input border color.
+```css
+--dc-color-primary;
+--dc-color-background;
+--dc-spacing-md;
+--dc-radius-lg;
+--dc-font-size-sm;
+```
 
-Components should consume semantic and component tokens rather than hardcoding primitive values.
+Naming conventions:
 
-### 6.2 CSS Variables
+- Use `dc` first to identify DC-UI ownership.
+- Use kebab-case.
+- Use descriptive category and token names.
+- Use semantic names for values consumed by components.
+- Use scale-based names for primitive values.
+- Avoid generic public names that may conflict with consumer styles.
 
-CSS Variables should be the public interface for design customization.
+The same ownership principle applies to DC-UI-specific HTML data
+attributes, which use the `data-dc-` prefix. The theme selector
+convention is `data-dc-theme`.
 
-Consumers should be able to:
+React component names do not need a `DC` prefix. Public component APIs
+should use natural names such as `Button`, `Dialog`, and `Timeline`; the
+package name and CSS namespace already identify the library.
 
-- Override existing token values.
-- Define custom semantic colors.
-- Customize component-specific properties.
-- Extend the design system with additional variables.
-- Create custom themes without modifying DC-UI source code.
+### 6.4 CSS Custom Properties as the Public Customization API
 
-Tokens and themes are the primary mechanism for adapting DC-UI's visual identity to a consuming application's brand. The official token contract should remain stable across compatible releases. Consumers may add their own variables and themes, but should not need to modify generated library styles.
+CSS Custom Properties are the primary public interface for visual
+customization.
 
-The default design system should provide a complete, usable visual identity without requiring additional consumer configuration. Consumer-owned token and theme files should remain separate from generated styles and integration files.
+Consumers should be able to customize DC-UI without modifying
+distributed package files or files inside `node_modules`.
 
-### 6.3 Theme and Appearance Separation
+Default token definitions are distributed through the DC-UI package.
+Consumers can override them in consumer-owned CSS files:
 
-Theme identity and appearance mode must be independent concepts.
+```css
+:root {
+  --dc-color-primary: #7c3aed;
+  --dc-color-secondary: #475569;
+}
+```
 
-**Theme** defines the visual identity and design characteristics:
+Consumer overrides must be loaded after the corresponding DC-UI defaults
+so that the consumer's declarations take precedence under the intended
+cascade and selector scope.
 
-- Default.
-- Minimal.
-- Soft.
-- Modern.
+The public token naming convention is part of the library API and should
+be maintained consistently across compatible releases.
 
-**Appearance** defines how the interface is displayed:
+Consumer-owned token and theme files are the customization surface.
+Generated library styles and files distributed by the package should not
+be edited directly by consumers.
 
-- Light.
-- Dark.
-- System.
+### 6.5 Themes and Appearance
 
-The `system` appearance automatically follows the operating system or browser preference through the `prefers-color-scheme` media feature.
+The theme architecture must support at least the following theme
+categories:
 
-The appearance system must support the following behavior:
+- **Light Theme:** the default light appearance.
+- **Dark Theme:** an alternative dark appearance.
+- **Additional Custom Themes:** additional visual themes, including
+  themes defined by consumers.
 
-- **Light:** explicitly applies the light appearance, regardless of system preferences.
-- **Dark:** explicitly applies the dark appearance, regardless of system preferences.
-- **System:** automatically resolves to light or dark based on the current system preference.
-- When using `system`, the resolved appearance must react to changes in the system preference without requiring a page reload.
-- Explicit `light` or `dark` settings must always take precedence over system preferences.
+Themes should override semantic token values rather than introduce
+entirely different token names. Components should consume the same
+semantic tokens regardless of the active theme.
 
-The configured appearance and its resolved value are separate concepts:
+Theme selection is expected to use a DC-UI-prefixed data attribute:
 
-- `appearance`: the configured mode (`light`, `dark`, or `system`).
-- `resolvedAppearance`: the effective mode currently applied (`light` or `dark`).
-
-This distinction allows consuming applications to expose a system-following option while still knowing which appearance is currently active.
-
-Example:
-
-```tsx
-<div data-ui-theme="soft" data-ui-appearance="dark">
-  <Application />
+```html
+<div data-dc-theme="dark">
+  <!-- Application content -->
 </div>
 ```
 
-When the configured appearance is `system`, the implementation must expose the resolved appearance through the appropriate mechanism.
+The theme mechanism, runtime switching behavior, provider API, and exact
+theme implementation are not defined by this architecture document. They
+will be addressed during the theme implementation work.
 
-The theme and appearance system must allow consumers to:
+### 6.6 Tailwind CSS v4 Integration
 
-- Select a theme independently of the appearance mode.
-- Choose between explicit light/dark modes or automatic system detection.
-- Override system preferences through an explicit appearance setting.
-- React to system preference changes when using `system`.
-- Customize theme tokens and appearance-specific CSS variables without modifying the original presets.
-- Define custom themes and scoped overrides.
+DC-UI provides an integration with Tailwind CSS v4 through the
+`@theme inline` directive.
 
-This separation avoids duplicating theme definitions for each appearance and allows any theme to support light, dark, and system-driven modes.
+Public DC-UI tokens retain the `--dc-` prefix. Tailwind theme variables
+follow Tailwind's required naming convention while preserving the DC-UI
+namespace.
 
-### 6.4 Theme Customization
-
-Theme presets should serve as starting points rather than restrictive visual configurations.
-
-Consumers should be able to select a preset and override individual values.
-
-For example:
+Example:
 
 ```css
-[data-ui-appearance="light"] {
-  --ui-color-primary: #7c3aed;
-}
-
-[data-ui-appearance="dark"] {
-  --ui-color-primary: #a78bfa;
+@theme inline {
+  --color-dc-primary: var(--dc-color-primary);
+  --color-dc-secondary: var(--dc-color-secondary);
+  --color-dc-background: var(--dc-color-background);
+  --color-dc-surface: var(--dc-color-surface);
 }
 ```
 
-Unmodified tokens should retain their default or preset values.
+This enables utilities such as:
 
-Consumers should also be able to define entirely custom themes.
+```html
+<div class="bg-dc-primary">
+  <!-- Content -->
+</div>
+```
 
-### 6.5 Customization and CSS Cascade
+Integration principles:
 
-The theming architecture must define a predictable precedence strategy between:
+- Tailwind variables reference DC-UI public tokens.
+- Token values must not be duplicated unnecessarily.
+- Tailwind mappings must preserve the DC-UI namespace.
+- Tailwind integration must not change the public token naming
+  convention.
+- Consumers must be able to override the underlying DC-UI CSS Custom
+  Properties independently of Tailwind.
 
-1. Primitive defaults.
-2. Semantic token definitions.
-3. Component token definitions.
-4. Theme presets.
-5. Appearance-specific values.
-6. Consumer overrides.
+### 6.7 Customization and CSS Cascade
 
-CSS cascade, specificity, and stylesheet loading order must be considered to ensure that consumer customizations work reliably.
+The theming and customization architecture must provide predictable
+behavior between:
 
-### 6.6 Theme Application
+1.  Default primitive token values.
+2.  Semantic token definitions.
+3.  Optional component token definitions.
+4.  Theme-specific semantic overrides.
+5.  Consumer overrides.
 
-A theme application mechanism may be provided through a ThemeProvider or equivalent API.
+CSS cascade, selector specificity, and stylesheet loading order must be
+considered to ensure that consumer customizations work reliably.
 
-Theme application should support:
+Consumer overrides should remain in consumer-owned files and should not
+require changes to generated library styles or package contents.
 
-- Theme selection.
-- Appearance selection.
-- Runtime switching.
-- Custom theme definitions where appropriate.
-- CSS Variable inheritance.
-- Portal-based components.
+### 6.8 Future Theme Tools
 
-Portals must preserve access to the active theme and its CSS Variables.
+A visual Theme Builder may be introduced in the documentation
+environment in the future.
 
-### 6.7 Future Theme Builder
+Potential capabilities may include selecting themes, previewing
+components, customizing token values, and exporting consumer-owned CSS
+Custom Properties.
 
-A visual Theme Builder may be introduced in the documentation environment.
-
-Potential capabilities:
-
-- Select theme presets.
-- Switch between light and dark appearances.
-- Customize colors.
-- Customize typography.
-- Adjust border radius.
-- Adjust shadows.
-- Preview components.
-- Export custom CSS Variables.
-
-This is a future capability, not a requirement for the initial release.
+This is a future capability and is not required for the initial theme
+implementation.
 
 ---
 
@@ -667,11 +892,17 @@ This is a future capability, not a requirement for the initial release.
 
 ### 7.1 Development Philosophy
 
-Solutions should be developed from reusable requirements rather than from the needs of a single application.
+Solutions should be developed from reusable requirements rather than
+from the needs of a single application.
 
-A feature extracted from an existing project should be evaluated and generalized before becoming part of DC-UI. The objective is not to abstract every implementation, but to identify recurring problems that justify a reusable solution.
+A feature extracted from an existing project should be evaluated and
+generalized before becoming part of DC-UI. The objective is not to
+abstract every implementation, but to identify recurring problems that
+justify a reusable solution.
 
-DC-UI should own generic interface functionality and its default visual presentation. Consuming applications should own business rules, data meaning, and application-specific workflows.
+DC-UI should own generic interface functionality and its default visual
+presentation. Consuming applications should own business rules, data
+meaning, and application-specific workflows.
 
 ### 7.2 Reusability Criteria
 
@@ -681,16 +912,21 @@ Before incorporating a new solution, consider:
 - Is it independent of specific business rules?
 - Does it have a clear and understandable public API?
 - Does it provide a coherent default presentation?
-- Can consumers adapt its visual identity through tokens, themes, and supported styling APIs?
+- Can consumers adapt its visual identity through tokens, themes, and
+  supported styling APIs?
 - Can consumers extend its content or behavior?
 - Is its complexity justified by its reuse potential?
 - Can it be maintained independently?
 
-Solutions that are too specific to an application should remain in that application.
+Solutions that are too specific to an application should remain in that
+application.
 
 ### 7.3 Component Customization
 
-Components should provide a complete default visual implementation consistent with the DC-UI design system. Consumers should not need to create wrappers or duplicate components merely to apply their brand styles.
+Components should provide a complete default visual implementation
+consistent with the DC-UI design system. Consumers should not need to
+create wrappers or duplicate components merely to apply their brand
+styles.
 
 Visual customization should primarily use:
 
@@ -699,7 +935,8 @@ Visual customization should primarily use:
 - Variants and sizes.
 - Supported class name and style APIs when appropriate.
 
-Consumers should also be able to customize component content and usage through appropriate public APIs, which may include:
+Consumers should also be able to customize component content and usage
+through appropriate public APIs, which may include:
 
 - Slots.
 - Custom children.
@@ -708,13 +945,19 @@ Consumers should also be able to customize component content and usage through a
 - Event callbacks.
 - Controlled and uncontrolled state.
 
-The public API should expose meaningful extension points without leaking internal implementation details or forcing consumers to depend on internal primitives.
+The public API should expose meaningful extension points without leaking
+internal implementation details or forcing consumers to depend on
+internal primitives.
 
 ### 7.4 Composition Customization
 
-Compositions should provide generic functionality, a coherent default structure, and presentation consistent with the DC-UI design system.
+Compositions should provide generic functionality, a coherent default
+structure, and presentation consistent with the DC-UI design system.
 
-Their structural styling should remain customizable through design tokens, CSS Variables, and supported styling APIs. Their content presentation should remain under consumer control through slots, render props, custom children, or equivalent APIs.
+Their structural styling should remain customizable through design
+tokens, CSS Variables, and supported styling APIs. Their content
+presentation should remain under consumer control through slots, render
+props, custom children, or equivalent APIs.
 
 For example, a Timeline may provide:
 
@@ -726,31 +969,45 @@ For example, a Timeline may provide:
 - Event states.
 - Custom content rendering.
 
-The consuming application should control what each event represents and how its content is displayed.
+The consuming application should control what each event represents and
+how its content is displayed.
 
-A Kanban Board may provide columns, card organization, movement, selection, and other generic interactions without assuming whether its cards represent tasks, orders, tickets, or another business entity.
+A Kanban Board may provide columns, card organization, movement,
+selection, and other generic interactions without assuming whether its
+cards represent tasks, orders, tickets, or another business entity.
 
-Compositions should not impose application-specific data models, business rules, or domain representations.
+Compositions should not impose application-specific data models,
+business rules, or domain representations.
 
 ### 7.5 Behavior Reuse
 
 Behaviors should be designed to work independently whenever possible.
 
-For example, drag and drop should not be restricted to the Kanban composition. The same behavior may be reused in sortable lists, file explorers, and other interfaces.
+For example, drag and drop should not be restricted to the Kanban
+composition. The same behavior may be reused in sortable lists, file
+explorers, and other interfaces.
 
-Behavior logic should remain independent of visual presentation whenever practical, while exposing clear APIs that components and compositions can consume.
+Behavior logic should remain independent of visual presentation whenever
+practical, while exposing clear APIs that components and compositions
+can consume.
 
 ### 7.6 Backward Compatibility and Feature Adoption
 
-DC-UI should evolve without requiring consuming applications to adopt every new capability immediately.
+DC-UI should evolve without requiring consuming applications to adopt
+every new capability immediately.
 
 When introducing backward-compatible functionality:
 
-- New optional features should be opt-in by default whenever practical.
+- New optional features should be opt-in by default whenever
+  practical.
 - Omitting a new optional prop should preserve the previous behavior.
-- New configuration props should have defaults that do not unexpectedly change existing presentation or interactions.
-- A prop that configures a feature may itself enable that feature when this produces a clear and predictable API; avoid redundant boolean flags.
-- Existing behavior should not be changed implicitly under the guise of adding an optional feature.
+- New configuration props should have defaults that do not
+  unexpectedly change existing presentation or interactions.
+- A prop that configures a feature may itself enable that feature when
+  this produces a clear and predictable API; avoid redundant boolean
+  flags.
+- Existing behavior should not be changed implicitly under the guise
+  of adding an optional feature.
 
 For example, a Kanban Board may introduce an optional WIP limit:
 
@@ -758,15 +1015,19 @@ For example, a Kanban Board may introduce an optional WIP limit:
 <KanbanBoard columns={columns} items={items} />
 ```
 
-Without a `wipLimit`, the board retains its previous behavior. A consumer can opt into the new capability by providing:
+Without a `wipLimit`, the board retains its previous behavior. A
+consumer can opt into the new capability by providing:
 
 ```tsx
 <KanbanBoard columns={columns} items={items} wipLimit={5} />
 ```
 
-An explicit boolean prop should be introduced when enabling a capability is meaningfully separate from configuring it.
+An explicit boolean prop should be introduced when enabling a capability
+is meaningfully separate from configuring it.
 
-Bug fixes and security or accessibility improvements should be applied according to their impact and compatibility. Breaking changes must be handled through semantic versioning and documented migration guidance.
+Bug fixes and security or accessibility improvements should be applied
+according to their impact and compatibility. Breaking changes must be
+handled through semantic versioning and documented migration guidance.
 
 ## 8. Testing and Quality
 
@@ -789,7 +1050,8 @@ Testing should cover:
 - Accessibility requirements.
 - Public API contracts.
 
-Complex behaviors should be tested independently from their visual implementations whenever possible.
+Complex behaviors should be tested independently from their visual
+implementations whenever possible.
 
 ### 8.3 Quality Standards
 
@@ -809,7 +1071,8 @@ The toolkit should prioritize:
 
 ### 9.1 Storybook
 
-Storybook will be the primary environment for isolated development and interactive documentation.
+Storybook will be the primary environment for isolated development and
+interactive documentation.
 
 It should provide:
 
@@ -823,7 +1086,8 @@ It should provide:
 - Behavior demonstrations.
 - Composition examples.
 
-Storybook should cover more than basic visual components. Behaviors and compositions should also have dedicated demonstrations.
+Storybook should cover more than basic visual components. Behaviors and
+compositions should also have dedicated demonstrations.
 
 ### 9.2 Future Documentation Website
 
@@ -842,7 +1106,8 @@ Its responsibilities could include:
 - Design system documentation.
 - Advanced behavior and composition guides.
 
-Storybook remains the primary component development and interactive preview environment.
+Storybook remains the primary component development and interactive
+preview environment.
 
 ---
 
@@ -859,7 +1124,8 @@ The CI workflow should include:
 - Automated tests.
 - Production build validation.
 
-The workflow should run on relevant pushes and pull requests targeting `main`.
+The workflow should run on relevant pushes and pull requests targeting
+`main`.
 
 ### 10.2 Branch Strategy
 
@@ -871,7 +1137,8 @@ Use a lightweight GitHub Flow strategy.
 - `chore/*`: maintenance and configuration.
 - `docs/*`: documentation changes.
 
-Changes should be integrated through Pull Requests once the initial project setup is complete.
+Changes should be integrated through Pull Requests once the initial
+project setup is complete.
 
 ### 10.3 Versioning and Releases
 
@@ -881,15 +1148,19 @@ Use semantic versioning for published package releases.
 - Minor: backward-compatible functionality.
 - Patch: backward-compatible fixes.
 
-New optional capabilities should preserve existing behavior by default whenever practical. Consumers control when to upgrade the npm dependency; package updates must not be treated as automatic changes to their applications.
+New optional capabilities should preserve existing behavior by default
+whenever practical. Consumers control when to upgrade the npm
+dependency; package updates must not be treated as automatic changes to
+their applications.
 
-The milestone roadmap represents development stages and does not necessarily need to correspond exactly to published npm versions.
+The milestone roadmap represents development stages and does not
+necessarily need to correspond exactly to published npm versions.
 
 ---
 
 ## 11. Roadmap
 
-### v0.1 — Project Foundation
+### v0.1 --- Project Foundation
 
 Establish the technical foundation of the project.
 
@@ -904,9 +1175,10 @@ Scope:
 - Testing environment.
 - CI workflow.
 
-**Deliverable:** A functional and properly configured React toolkit project, ready for development.
+**Deliverable:** A functional and properly configured React toolkit
+project, ready for development.
 
-### v0.2 — Design Foundations
+### v0.2 --- Design Foundations
 
 Define the design system foundations.
 
@@ -920,9 +1192,10 @@ Scope:
 - Light and dark appearance.
 - Consumer customization mechanisms.
 
-**Deliverable:** A flexible design foundation with reusable tokens, theme presets, and a working customization system.
+**Deliverable:** A flexible design foundation with reusable tokens,
+theme presets, and a working customization system.
 
-### v0.3 — Core Components
+### v0.3 --- Core Components
 
 Develop the initial reusable interface components.
 
@@ -935,9 +1208,10 @@ Scope:
 - Styling and customization.
 - Initial component tests.
 
-**Deliverable:** A functional set of reusable UI components ready for integration into React applications.
+**Deliverable:** A functional set of reusable UI components ready for
+integration into React applications.
 
-### v0.4 — Documentation
+### v0.4 --- Documentation
 
 Establish the documentation and component development environment.
 
@@ -951,9 +1225,10 @@ Scope:
 - Theming documentation.
 - Accessibility examples.
 
-**Deliverable:** A comprehensive interactive documentation and development environment.
+**Deliverable:** A comprehensive interactive documentation and
+development environment.
 
-### v1.0 — First Release
+### v1.0 --- First Release
 
 Prepare the toolkit for its first stable distribution.
 
@@ -969,7 +1244,8 @@ Scope:
 - Validate compatibility with supported React versions.
 - Prepare npm publication.
 
-**Deliverable:** The first stable, documented, and publishable DC-UI release.
+**Deliverable:** The first stable, documented, and publishable DC-UI
+release.
 
 ### Future Development
 
@@ -988,7 +1264,9 @@ After the initial release, the toolkit may expand into additional areas:
 - DC-UI CLI improvements for module and stylesheet management.
 - Additional documentation tools.
 
-These capabilities should be prioritized according to real-world reuse opportunities and should not unnecessarily delay the first stable release.
+These capabilities should be prioritized according to real-world reuse
+opportunities and should not unnecessarily delay the first stable
+release.
 
 ---
 
@@ -1020,14 +1298,17 @@ The board tracks:
 - Review.
 - Done.
 
-GitHub Issues represent individual tasks and deliverables, while milestones organize development into broader project stages.
+GitHub Issues represent individual tasks and deliverables, while
+milestones organize development into broader project stages.
 
 ### 12.3 Documentation Responsibilities
 
 Keep project documentation separated by purpose:
 
-- `README.md`: Public project introduction, installation, overview, and quick start.
-- `PROJECT.md`: Product vision, architecture, technical decisions, principles, and roadmap.
+- `README.md`: Public project introduction, installation, overview,
+  and quick start.
+- `PROJECT.md`: Product vision, architecture, technical decisions,
+  principles, and roadmap.
 - Storybook: Interactive component and solution documentation.
 - GitHub Issues: Individual development tasks and acceptance criteria.
 
@@ -1037,8 +1318,12 @@ Keep project documentation separated by purpose:
 
 DC-UI should evolve through real development needs.
 
-Every reusable solution should be designed to reduce duplicated work, improve consistency, and provide a reliable foundation for future applications.
+Every reusable solution should be designed to reduce duplicated work,
+improve consistency, and provide a reliable foundation for future
+applications.
 
-The toolkit should own generic interface functionality while allowing each consuming application to retain control over its business logic, content, and visual identity.
+The toolkit should own generic interface functionality while allowing
+each consuming application to retain control over its business logic,
+content, and visual identity.
 
 **Build once, reuse across projects, and improve continuously.**
