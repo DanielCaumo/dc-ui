@@ -18,6 +18,8 @@
     "build": "vite build && node scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node scripts/copy-types.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint src scripts vite.config.ts",
+    "lint:fix": "oxlint --fix src scripts vite.config.ts",
     "copy:types": "copy src/types/styles.d.ts dist/types/styles.d.ts"
   },
   "peerDependencies": {
@@ -30,6 +32,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
     "tailwindcss": "^4.3.5",
