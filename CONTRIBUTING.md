@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to DC-UI.
 
-This document describes the development conventions, code quality standards, and validation procedures used in the project.
+This document describes the development conventions, code quality standards, testing practices, and validation procedures used in the project.
 
 ## Development Setup
 
@@ -67,17 +67,62 @@ Accessibility rules provided by `jsx-a11y` are enabled through the `correctness`
 
 Some rules may be explicitly disabled when they conflict with the project's architecture or tooling configuration. These exceptions are maintained in `.oxlintrc.json`.
 
+## Testing
+
+DC-UI uses **Vitest** as its test runner, together with **React Testing Library** for component testing.
+
+The testing environment uses jsdom to provide a browser-like DOM environment.
+
+### Running Tests
+
+Run all tests once:
+
+```bash
+pnpm test
+```
+
+Run tests in watch mode during development:
+
+```bash
+pnpm test:watch
+```
+
+### Test Coverage
+
+Generate a test coverage report:
+
+```bash
+pnpm test:coverage
+```
+
+Coverage reports are generated in the `coverage/` directory and should not be committed.
+
+No global coverage thresholds are enforced at this stage.
+
+### Testing Guidelines
+
+- Keep component tests close to their implementation files.
+- Use descriptive test names that explain the expected behavior.
+- Prefer queries based on accessible roles and names.
+- Use `@testing-library/user-event` to simulate user interactions.
+- Test public component behavior, props, and interactions.
+- Avoid testing implementation details.
+- Consider visual testing separately when DOM-based tests are insufficient.
+
 ## Validation
 
 Before submitting changes, run the following checks:
 
 ```bash
+pnpm test
 pnpm lint
 pnpm typecheck
 pnpm build
 ```
 
-All three commands must complete successfully.
+All four commands must complete successfully.
+
+Use `pnpm test:coverage` when evaluating test coverage.
 
 ## Contribution Guidelines
 
