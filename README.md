@@ -2,37 +2,45 @@
 
 ### Design Code — Where design becomes code.
 
-A customizable React UI toolkit built around reusable components, behaviors, and interface compositions.
+A customizable React UI and Design System toolkit built around reusable foundations, components, behaviors, and interface compositions.
 
-DC-UI aims to provide a consistent foundation for building interfaces by bringing together design foundations, reusable UI components, interaction patterns, and higher-level interface solutions.
+DC-UI provides the tools to build consistent interfaces faster, whether by adopting its ready-to-use components and default design system or by using its foundations to create and maintain a fully customized Design System.
 
 ## Overview
 
-DC-UI is a personal software engineering project focused on developing reusable interface solutions that can be shared across different React applications.
+DC-UI is a software engineering project focused on developing reusable interface solutions that can be shared across different React applications.
 
-Instead of rebuilding common interface elements and interaction patterns for every project, DC-UI provides a centralized toolkit designed to evolve through practical use.
+It aims to reduce the effort required to build and maintain consistent user interfaces by bringing together design foundations, reusable UI components, interaction patterns, and higher-level interface solutions.
 
-The goal is to combine flexibility, consistency, and maintainability without imposing application-specific business logic or design decisions.
+DC-UI supports different levels of adoption:
+
+- **Ready-to-use UI toolkit** — Adopt the default themes, appearances, and components to start building interfaces with minimal setup.
+- **Design System foundation** — Use DC-UI as the underlying toolkit to build and maintain a custom Design System, with your own tokens, themes, components, and visual identity.
+- **Hybrid adoption** — Combine ready-to-use DC-UI components with custom implementations tailored to your product or organization.
+
+The goal is to provide flexibility without sacrificing consistency, maintainability, or developer experience.
 
 ## Core Principles
 
 - **Generic by default** — Solutions should be independent of specific application domains and business rules.
 - **Composable** — Small building blocks should work together to create more complex interfaces.
-- **Customizable** — Consumers should be able to adapt appearance, behavior, and content.
-- **Extensible** — APIs should allow new use cases without requiring changes to the underlying implementation.
+- **Customizable** — Consumers should be able to adapt appearance, behavior, and content to their needs.
+- **Extensible** — APIs should support new use cases without requiring changes to the underlying implementation.
 - **Consistent** — Shared foundations should establish predictable design and interaction patterns.
+- **Progressive adoption** — Consumers should be able to start with ready-to-use solutions and customize or replace them as their needs evolve.
 - **Maintainable** — Architecture and implementation should support long-term evolution.
 
 ## Core Capabilities
 
-DC-UI is organized around four main areas:
+DC-UI is organized around five main areas:
 
-| Area         | Responsibility                                                                      |
-| ------------ | ----------------------------------------------------------------------------------- |
-| Foundations  | Design tokens, typography, icons, and visual foundations.                           |
-| Components   | Reusable UI elements such as buttons, inputs, dialogs, and tooltips.                |
-| Behaviors    | Reusable interaction logic such as sorting, selection, and drag and drop.           |
-| Compositions | Higher-level interface solutions such as timelines, data tables, and Kanban boards. |
+| Area         | Responsibility                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------- |
+| Foundations  | Design tokens, themes, appearances, typography, icons, and visual foundations.                  |
+| Primitives   | Basic visual building blocks such as buttons, separators, spinners, and skeletons.              |
+| Components   | Interactive UI elements such as inputs, dialogs, selects, and tooltips.                         |
+| Behaviors    | Reusable interaction logic such as sorting, selection, drag and drop, and keyboard navigation.  |
+| Compositions | Higher-level interface solutions such as timelines, data tables, Kanban boards, and tree views. |
 
 ## Technology Stack
 
@@ -48,9 +56,9 @@ DC-UI is organized around four main areas:
 
 ## Project Status
 
-<em>DC-UI is currently under active development.</em>
+_DC-UI is currently under active development._
 
-The initial development focuses on establishing the project infrastructure, package architecture, design foundations, and core components.
+The initial development focuses on establishing the project infrastructure, package architecture, design foundations, theming system, and core components.
 
 The toolkit is not yet ready for production use or public distribution.
 

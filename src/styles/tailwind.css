@@ -21,17 +21,42 @@
  * ======================================== */
 
 @theme inline {
+  /* Brand & Accent */
   --color-dc-primary: var(--dc-color-primary);
-  --color-dc-secondary: var(--dc-color-secondary);
+  --color-dc-primary-hover: var(--dc-color-primary-hover);
+  --color-dc-on-primary: var(--dc-color-on-primary);
 
+  --color-dc-secondary: var(--dc-color-secondary);
+  --color-dc-secondary-hover: var(--dc-color-secondary-hover);
+  --color-dc-on-secondary: var(--dc-color-on-secondary);
+
+  /* Surfaces & Background */
   --color-dc-background: var(--dc-color-background);
   --color-dc-surface: var(--dc-color-surface);
+  --color-dc-surface-elevated: var(--dc-color-surface-elevated);
+  --color-dc-surface-hover: var(--dc-color-surface-hover);
 
+  /* Text */
   --color-dc-text: var(--dc-color-text);
+  --color-dc-text-muted: var(--dc-color-text-muted);
+
+  /* Borders & Focus */
   --color-dc-border: var(--dc-color-border);
+  --color-dc-border-strong: var(--dc-color-border-strong);
+
+  /* Contextual Status */
+  --color-dc-neutral: var(--dc-color-neutral);
+  --color-dc-neutral-surface: var(--dc-color-neutral-surface);
 
   --color-dc-success: var(--dc-color-success);
+  --color-dc-success-surface: var(--dc-color-success-surface);
+
   --color-dc-warning: var(--dc-color-warning);
+  --color-dc-warning-surface: var(--dc-color-warning-surface);
+
   --color-dc-danger: var(--dc-color-danger);
+  --color-dc-danger-surface: var(--dc-color-danger-surface);
+
   --color-dc-info: var(--dc-color-info);
+  --color-dc-info-surface: var(--dc-color-info-surface);
 }
