@@ -10,6 +10,6 @@ const emptyEntries = [
   "dc-themes.css.js",
 ];
 
-for (const file of emptyEntries) {
-  await rm(new URL(file, dist), { force: true });
-}
+await Promise.all(
+  emptyEntries.map((file) => rm(new URL(file, dist), { force: true })),
+);
