@@ -1,18 +1,37 @@
-@import "./templates/dc-tokens.css";
+/* ========================================
+ * Design Tokens
+ * ======================================== */
+
+@import "./tokens/index.css";
+
+/* ========================================
+ * Themes
+ * ======================================== */
+
+@import "./themes/index.css";
+
+/* ========================================
+ * Component Styles
+ * ======================================== */
+
 @import "../primitives/button/button.css";
 
+/* ========================================
+ * Tailwind Theme Integration
+ * ======================================== */
+
 @theme inline {
-  --color-primary: var(--dc-ui-color-primary);
-  --color-secondary: var(--dc-ui-color-secondary);
+  --color-dc-primary: var(--dc-color-primary);
+  --color-dc-secondary: var(--dc-color-secondary);
 
-  --color-background: var(--dc-ui-color-background);
-  --color-surface: var(--dc-ui-color-surface);
+  --color-dc-background: var(--dc-color-background);
+  --color-dc-surface: var(--dc-color-surface);
 
-  --color-text: var(--dc-ui-color-text);
-  --color-border: var(--dc-ui-color-border);
+  --color-dc-text: var(--dc-color-text);
+  --color-dc-border: var(--dc-color-border);
 
-  --color-success: var(--dc-ui-color-success);
-  --color-warning: var(--dc-ui-color-warning);
-  --color-danger: var(--dc-ui-color-danger);
-  --color-info: var(--dc-ui-color-info);
+  --color-dc-success: var(--dc-color-success);
+  --color-dc-warning: var(--dc-color-warning);
+  --color-dc-danger: var(--dc-color-danger);
+  --color-dc-info: var(--dc-color-info);
 }

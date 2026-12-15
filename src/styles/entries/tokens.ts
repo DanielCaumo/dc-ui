@@ -1,1 +1,1 @@
-import "../templates/dc-tokens.css";
+import "../tokens/index.css";

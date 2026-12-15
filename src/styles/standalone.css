@@ -1,3 +1,23 @@
+/* ========================================
+ * Tailwind Preflight
+ * ======================================== */
+
 @import "tailwindcss/preflight.css" layer(base);
-@import "./templates/dc-tokens.css";
+
+/* ========================================
+ * Design Tokens
+ * ======================================== */
+
+@import "./tokens/index.css";
+
+/* ========================================
+ * Themes
+ * ======================================== */
+
+@import "./themes/index.css";
+
+/* ========================================
+ * Component Styles
+ * ======================================== */
+
 @import "../primitives/button/button.css";
