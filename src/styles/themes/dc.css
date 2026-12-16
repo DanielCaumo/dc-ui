@@ -1,0 +1,118 @@
+[data-dc-theme="dc"][data-dc-appearance="light"] {
+  /* Primary */
+  --dc-color-primary: #687642;
+  --dc-color-primary-hover: #535f36;
+  --dc-color-on-primary: #ffffff;
+
+  /* Secondary */
+  --dc-color-secondary: #e6e4da;
+  --dc-color-secondary-hover: #d5d2c5;
+  --dc-color-on-secondary: #35342d;
+
+  /* Background and Surfaces */
+  --dc-color-background: #fafaf7;
+  --dc-color-surface: #ffffff;
+  --dc-color-surface-elevated: #ffffff;
+  --dc-color-surface-hover: #f2f1eb;
+  --dc-color-overlay: rgb(36 36 31 / 0.45);
+
+  /* Text */
+  --dc-color-text: #35342d;
+  --dc-color-text-muted: #666354;
+
+  /* Borders and Focus */
+  --dc-color-border: #e6e4da;
+  --dc-color-border-strong: #d5d2c5;
+  --dc-color-focus-ring: #818f54;
+
+  /* Neutral */
+  --dc-color-neutral: #817d6f;
+  --dc-color-neutral-surface: #f2f1eb;
+
+  /* Success */
+  --dc-color-success: #477653;
+  --dc-color-success-surface: #edf5ed;
+
+  /* Warning */
+  --dc-color-warning: #a66b18;
+  --dc-color-warning-surface: #faf2e3;
+
+  /* Danger */
+  --dc-color-danger: #b64b43;
+  --dc-color-danger-surface: #faeeec;
+
+  /* Info */
+  --dc-color-info: #4d7185;
+  --dc-color-info-surface: #edf3f6;
+
+  /* Outer shadows (downward projection following top light source) */
+  --dc-shadow-none: none;
+  --dc-shadow-sm: 0 1px 2px 0 rgb(36 36 31 / 0.06);
+  --dc-shadow-md:
+    0 4px 10px -2px rgb(36 36 31 / 0.08), 0 2px 4px -2px rgb(36 36 31 / 0.05);
+  --dc-shadow-lg:
+    0 12px 24px -6px rgb(36 36 31 / 0.12), 0 4px 8px -4px rgb(36 36 31 / 0.06);
+
+  /* Inset shadow (recessed / sunken effect opposing outer light) */
+  --dc-shadow-inset: inset 0 2px 4px 0 rgb(36 36 31 / 0.08);
+}
+
+[data-dc-theme="dc"][data-dc-appearance="dark"] {
+  /* Primary */
+  --dc-color-primary: #9eaa70;
+  --dc-color-primary-hover: #bbc493;
+  --dc-color-on-primary: #252c1e;
+
+  /* Secondary */
+  --dc-color-secondary: #4c4a40;
+  --dc-color-secondary-hover: #666354;
+  --dc-color-on-secondary: #fafaf7;
+
+  /* Background and Surfaces */
+  --dc-color-background: #24241f;
+  --dc-color-surface: #35342d;
+  --dc-color-surface-elevated: #414a3e;
+  --dc-color-surface-hover: #4c4a40;
+  --dc-color-overlay: rgb(0 0 0 / 0.65);
+
+  /* Text */
+  --dc-color-text: #fafaf7;
+  --dc-color-text-muted: #bdb9a9;
+
+  /* Borders and Focus */
+  --dc-color-border: #4c4a40;
+  --dc-color-border-strong: #666354;
+  --dc-color-focus-ring: #bbc493;
+
+  /* Neutral */
+  --dc-color-neutral: #bdb9a9;
+  --dc-color-neutral-surface: #414a3e;
+
+  /* Success */
+  --dc-color-success: #91c99a;
+  --dc-color-success-surface: #293d2e;
+
+  /* Warning */
+  --dc-color-warning: #e8bd70;
+  --dc-color-warning-surface: #443820;
+
+  /* Danger */
+  --dc-color-danger: #e99a91;
+  --dc-color-danger-surface: #472b2a;
+
+  /* Info */
+  --dc-color-info: #91bdcf;
+  --dc-color-info-surface: #293b43;
+
+  /* Outer shadows + subtle top highlight for dark surface separation */
+  --dc-shadow-none: none;
+  --dc-shadow-sm:
+    0 1px 2px 0 rgb(0 0 0 / 0.35), inset 0 1px 0 0 rgb(250 250 247 / 0.04);
+  --dc-shadow-md:
+    0 6px 14px -2px rgb(0 0 0 / 0.45), inset 0 1px 0 0 rgb(250 250 247 / 0.05);
+  --dc-shadow-lg:
+    0 16px 32px -6px rgb(0 0 0 / 0.6), inset 0 1px 0 0 rgb(250 250 247 / 0.06);
+
+  /* Inset shadow (recessed / sunken effect on dark surfaces) */
+  --dc-shadow-inset: inset 0 2px 5px 0 rgb(0 0 0 / 0.45);
+}

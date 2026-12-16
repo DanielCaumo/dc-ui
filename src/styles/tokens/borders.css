@@ -1,0 +1,46 @@
+/**
+ * DC-UI — Border Tokens
+ *
+ * Border width and semantic border tokens define stroke thickness
+ * and directional border contracts consumed by DC-UI components.
+ *
+ * Border colors are resolved through semantic color tokens
+ * (such as --dc-color-border and --dc-color-border-strong).
+ */
+
+/* =========================================================
+   Border Widths
+   ========================================================= */
+
+:root {
+  --dc-border-width-none: 0;
+  --dc-border-width-thin: 1px;
+  --dc-border-width-thick: 2px;
+  --dc-border-width-heavy: 4px;
+}
+
+/* =========================================================
+   Semantic Borders
+   ========================================================= */
+
+:root {
+  --dc-border-style: solid;
+
+  /* Full & none */
+  --dc-border-none: var(--dc-border-width-none) var(--dc-border-style)
+    transparent;
+  --dc-border-default: var(--dc-border-width-thin) var(--dc-border-style)
+    var(--dc-color-border);
+  --dc-border-strong: var(--dc-border-width-thin) var(--dc-border-style)
+    var(--dc-color-border-strong);
+
+  /* Single-side & axis-oriented shorthands */
+  --dc-border-side: var(--dc-border-width-thin) var(--dc-border-style)
+    var(--dc-color-border);
+  --dc-border-side-strong: var(--dc-border-width-thin) var(--dc-border-style)
+    var(--dc-color-border-strong);
+  --dc-border-accent-side: var(--dc-border-width-thick) var(--dc-border-style)
+    var(--dc-color-primary);
+  --dc-border-emphasis-side: var(--dc-border-width-heavy) var(--dc-border-style)
+    var(--dc-color-primary);
+}

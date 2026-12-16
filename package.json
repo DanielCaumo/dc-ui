@@ -23,7 +23,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "copy:types": "copy src/types/styles.d.ts dist/types/styles.d.ts"
+    "copy:types": "copy src/types/styles.d.ts dist/types/styles.d.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
@@ -87,5 +88,10 @@
     "./dc-themes.css": {
       "default": "./dist/dc-themes.css"
     }
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1"
   }
 }

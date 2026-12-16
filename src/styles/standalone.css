@@ -1,23 +1,14 @@
-/* ========================================
- * Tailwind Preflight
- * ======================================== */
-
+/* Tailwind Preflight */
 @import "tailwindcss/preflight.css" layer(base);
 
-/* ========================================
- * Design Tokens
- * ======================================== */
+/* Fonts */
+@import "./fonts/index.css";
 
+/* Design Tokens */
 @import "./tokens/index.css";
 
-/* ========================================
- * Themes
- * ======================================== */
-
+/* Themes */
 @import "./themes/index.css";
 
-/* ========================================
- * Component Styles
- * ======================================== */
-
+/* Component Styles */
 @import "../primitives/button/button.css";

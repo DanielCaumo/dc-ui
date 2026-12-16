@@ -1,0 +1,36 @@
+/**
+ * DC-UI — Layout Tokens
+ *
+ * Semantic layout tokens define structural dimensions and max-widths
+ * consumed by DC-UI layouts and overlay components.
+ *
+ * Semantic values adapt across responsive breakpoints.
+ */
+
+/* =========================================================
+   Semantic Layout — Mobile (default)
+   ========================================================= */
+
+:root {
+  --dc-layout-header-height: var(
+    --dc-space-14
+  ); /* ou var(--dc-space-16) / 3.5rem */
+  --dc-layout-modal-max: calc(100vw - var(--dc-space-8));
+  --dc-layout-drawer-width: 100%;
+}
+
+/* =========================================================
+   Semantic Layout — Desktop
+   ========================================================= */
+
+@media (min-width: 768px) {
+  :root {
+    --dc-layout-content-max: 80rem;
+    --dc-layout-container-max: 72rem;
+    --dc-layout-sidebar-width: 18rem;
+    --dc-layout-header-height: var(--dc-space-16); /* 4rem */
+    --dc-layout-navigation-width: 16rem;
+    --dc-layout-modal-max: 36rem;
+    --dc-layout-drawer-width: 28rem;
+  }
+}

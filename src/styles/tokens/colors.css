@@ -1,0 +1,44 @@
+/**
+ * DC-UI — Primitive Color Palettes
+ *
+ * This file provides optional reference color palettes
+ * for consumers building their own design systems.
+ *
+ * Primitive colors represent raw values without semantic meaning.
+ * Consumers can use, override, replace or completely ignore
+ * these palettes.
+ *
+ * Semantic color tokens are defined by themes and represent
+ * the official styling contract consumed by DC-UI components.
+ *
+ * The palettes below represent the visual identity
+ * of the DC-UI project itself.
+ */
+
+:root {
+  /* Brand — Muted Olive */
+  --dc-palette-brand-50: #f5f6ef;
+  --dc-palette-brand-100: #e9ecd9;
+  --dc-palette-brand-200: #d5dab8;
+  --dc-palette-brand-300: #bbc493;
+  --dc-palette-brand-400: #9eaa70;
+  --dc-palette-brand-500: #818f54;
+  --dc-palette-brand-600: #687642;
+  --dc-palette-brand-700: #535f36;
+  --dc-palette-brand-800: #414a2e;
+  --dc-palette-brand-900: #343c28;
+  --dc-palette-brand-950: #252c1e;
+
+  /* Neutral — Warm Gray */
+  --dc-palette-neutral-50: #fafaf7;
+  --dc-palette-neutral-100: #f2f1eb;
+  --dc-palette-neutral-200: #e6e4da;
+  --dc-palette-neutral-300: #d5d2c5;
+  --dc-palette-neutral-400: #bdb9a9;
+  --dc-palette-neutral-500: #9e9988;
+  --dc-palette-neutral-600: #817d6f;
+  --dc-palette-neutral-700: #666354;
+  --dc-palette-neutral-800: #4c4a40;
+  --dc-palette-neutral-900: #35342d;
+  --dc-palette-neutral-950: #24241f;
+}
