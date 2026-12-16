@@ -1,0 +1,48 @@
+/**
+ * DC-UI — Border Radius Tokens
+ *
+ * Primitive radius tokens provide a shared scale for corner rounding.
+ * Semantic radius tokens define the official radius contract consumed
+ * by DC-UI components, including edge-anchored overlay variants.
+ *
+ * Tokens remain independent of themes and appearances unless overridden.
+ */
+
+/* =========================================================
+   Primitive Radius
+   ========================================================= */
+
+:root {
+  --dc-radius-none: 0;
+  --dc-radius-sm: 0.25rem; /* 4px  — cantos discretos / controles */
+  --dc-radius-md: 0.5rem; /* 8px  — padrão equilibrado para inputs/cards */
+  --dc-radius-lg: 0.75rem; /* 12px — superfícies / popovers */
+  --dc-radius-xl: 1rem; /* 16px — modais / painéis */
+  --dc-radius-2xl: 1.5rem; /* 24px — sheets / superfícies amplas */
+  --dc-radius-full: 9999px; /* pílula / círculo */
+}
+
+/* =========================================================
+   Semantic Radius
+   ========================================================= */
+
+:root {
+  --dc-radius-control: var(--dc-radius-sm);
+  --dc-radius-field: var(--dc-radius-md);
+  --dc-radius-card: var(--dc-radius-md);
+  --dc-radius-popover: var(--dc-radius-lg);
+  --dc-radius-dialog: var(--dc-radius-xl);
+  --dc-radius-sheet: var(--dc-radius-2xl);
+  --dc-radius-badge: var(--dc-radius-full);
+  --dc-radius-avatar: var(--dc-radius-full);
+
+  /* Edge-anchored overlays (unanchored edges use --dc-radius-sheet) */
+  --dc-radius-sheet-bottom: var(--dc-radius-sheet) var(--dc-radius-sheet)
+    var(--dc-radius-none) var(--dc-radius-none);
+  --dc-radius-sheet-top: var(--dc-radius-none) var(--dc-radius-none)
+    var(--dc-radius-sheet) var(--dc-radius-sheet);
+  --dc-radius-drawer-right: var(--dc-radius-sheet) var(--dc-radius-none)
+    var(--dc-radius-none) var(--dc-radius-sheet);
+  --dc-radius-drawer-left: var(--dc-radius-none) var(--dc-radius-sheet)
+    var(--dc-radius-sheet) var(--dc-radius-none);
+}
