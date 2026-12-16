@@ -1,0 +1,30 @@
+/**
+ * DC-UI — Elevation Tokens
+ *
+ * Elevation tokens define stacking layers (z-index) and shadow
+ * token contracts consumed by DC-UI components.
+ *
+ * Concrete shadow values are defined per appearance inside theme
+ * stylesheets, with neutral fallback defaults declared here.
+ */
+
+:root {
+  /* Stacking layers (z-index) */
+  --dc-z-base: 0;
+  --dc-z-raised: 10;
+  --dc-z-sticky: 20;
+  --dc-z-overlay: 40;
+  --dc-z-drawer: 50;
+  --dc-z-modal: 60;
+  --dc-z-popover: 70;
+  --dc-z-toast: 80;
+
+  /* Outer shadow fallbacks (overridden per appearance in themes) */
+  --dc-shadow-none: none;
+  --dc-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+  --dc-shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.1);
+  --dc-shadow-lg: 0 12px 24px -6px rgb(0 0 0 / 0.14);
+
+  /* Inset shadow fallback (opposite light direction to outer shadows) */
+  --dc-shadow-inset: inset 0 2px 4px 0 rgb(0 0 0 / 0.1);
+}
