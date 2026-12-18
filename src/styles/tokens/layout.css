@@ -1,36 +1,257 @@
 /**
- * DC-UI — Layout Tokens
+ * DC-UI — Layout
  *
- * Semantic layout tokens define structural dimensions and max-widths
- * consumed by DC-UI layouts and overlay components.
+ * Defines the layout foundations provided by DC-UI.
  *
- * Semantic values adapt across responsive breakpoints.
+ * This file brings together:
+ * - Primitive layout values
+ * - Semantic layout tokens
+ * - Responsive layout tokens
+ * - Reusable layout utilities
+ *
+ * These foundations are independent of individual
+ * component implementations and can be used by
+ * components, compositions and consumer applications.
+ *
+ * Consumers can override the public CSS custom properties
+ * to adapt the layout system to their own design systems.
  */
 
-/* =========================================================
-   Semantic Layout — Mobile (default)
-   ========================================================= */
+/* ========================================
+ * Primitive Layout Values
+ * ======================================== */
 
 :root {
-  --dc-layout-header-height: var(
-    --dc-space-14
-  ); /* ou var(--dc-space-16) / 3.5rem */
+  /* Grid */
+  --dc-layout-grid-min: 16rem;
+}
+
+/* ========================================
+ * Semantic Layout Tokens
+ * ======================================== */
+
+/**
+ * Mobile defaults
+ *
+ * Layout tokens use stable semantic names.
+ * Their values adapt at responsive breakpoints.
+ */
+
+:root {
+  /* Content */
+  --dc-layout-container-max: 100%;
+  --dc-layout-content-max: 100%;
+  --dc-layout-prose-max: 65ch;
+
+  /* Page structure */
+  --dc-layout-header-height: var(--dc-space-16);
+  --dc-layout-sidebar-width: 100%;
+  --dc-layout-navigation-width: 100%;
+
+  /* Overlays */
   --dc-layout-modal-max: calc(100vw - var(--dc-space-8));
   --dc-layout-drawer-width: 100%;
 }
 
-/* =========================================================
-   Semantic Layout — Desktop
-   ========================================================= */
+/**
+ * Tablet and larger
+ *
+ * 48rem is a responsive layout convention,
+ * not a strict device classification.
+ */
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   :root {
-    --dc-layout-content-max: 80rem;
-    --dc-layout-container-max: 72rem;
+    /* Content */
+    --dc-layout-container-max: 80rem;
+    --dc-layout-content-max: 72rem;
+
+    /* Page structure */
     --dc-layout-sidebar-width: 18rem;
-    --dc-layout-header-height: var(--dc-space-16); /* 4rem */
     --dc-layout-navigation-width: 16rem;
+
+    /* Overlays */
     --dc-layout-modal-max: 36rem;
     --dc-layout-drawer-width: 28rem;
   }
+}
+
+/* ========================================
+ * Layout Utilities
+ * ======================================== */
+
+/**
+ * Container
+ *
+ * Centers page content and provides responsive
+ * horizontal spacing.
+ */
+
+.dc-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--dc-layout-container-max);
+  margin-inline: auto;
+  padding-inline: var(--dc-spacing-container);
+}
+
+/**
+ * Content
+ *
+ * Constrains the width of primary content areas.
+ */
+
+.dc-content {
+  width: 100%;
+  max-width: var(--dc-layout-content-max);
+  margin-inline: auto;
+}
+
+/**
+ * Prose
+ *
+ * Controls text measure for long-form content,
+ * documentation and reading experiences.
+ */
+
+.dc-prose {
+  width: 100%;
+  max-width: var(--dc-layout-prose-max);
+}
+
+/**
+ * Stack
+ *
+ * Arranges elements vertically with consistent spacing.
+ *
+ * Optional local customization:
+ * --dc-layout-gap
+ */
+
+.dc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dc-layout-gap, var(--dc-spacing-stack));
+}
+
+/**
+ * Cluster
+ *
+ * Arranges elements horizontally, allowing them to wrap.
+ *
+ * Useful for actions, tags, filters and inline groups.
+ *
+ * Optional local customization:
+ * --dc-layout-gap
+ */
+
+.dc-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dc-layout-gap, var(--dc-spacing-stack));
+}
+
+/**
+ * Grid
+ *
+ * Creates a responsive grid that adapts to available space.
+ *
+ * Optional local customization:
+ * --dc-layout-gap
+ * --dc-layout-grid-min
+ */
+
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--dc-layout-grid-min)), 1fr)
+  );
+  gap: var(--dc-layout-gap, var(--dc-spacing-grid));
+}
+
+.dc-grid > * {
+  min-width: 0;
+}
+
+/**
+ * Sidebar Layout
+ *
+ * Creates a primary content area alongside a sidebar.
+ * On smaller viewports, the layout becomes a single column.
+ *
+ * Optional local customization:
+ * --dc-layout-sidebar-width
+ * --dc-layout-gap
+ */
+
+.dc-sidebar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--dc-layout-gap, var(--dc-spacing-container));
+}
+
+@media (min-width: 48rem) {
+  .dc-sidebar-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      var(--dc-layout-sidebar-width);
+  }
+}
+
+.dc-sidebar-layout > * {
+  min-width: 0;
+}
+
+/**
+ * Center
+ *
+ * Centers content horizontally and vertically.
+ */
+
+.dc-center {
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+}
+
+/* ========================================
+ * Layout Helpers
+ * ======================================== */
+
+/**
+ * Full Width
+ *
+ * Allows an element to occupy the available width.
+ */
+
+.dc-full-width {
+  width: 100%;
+}
+
+/**
+ * Min Width
+ *
+ * Prevents intrinsic content sizing from forcing
+ * a layout wider than its available space.
+ */
+
+.dc-min-width-0 {
+  min-width: 0;
+}
+
+/**
+ * Overflow
+ *
+ * Useful for scrollable content regions such as
+ * tables, code blocks and horizontal data views.
+ */
+
+.dc-overflow-auto {
+  overflow: auto;
+}
+
+.dc-overflow-hidden {
+  overflow: hidden;
 }

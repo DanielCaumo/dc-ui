@@ -1,14 +1,24 @@
 /**
- * DC-UI — Primitive Typography Tokens
+ * DC-UI — Typography Foundations
  *
  * Defines the default typographic foundations provided by DC-UI.
  *
- * These tokens represent raw typographic values without
- * contextual meaning.
+ * Includes:
+ * - Primitive typography tokens
+ * - Font family roles
+ * - Reusable typographic styles
+ * - Responsive typography conventions
  *
  * Consumers can use, override, replace or ignore these values
  * when building their own design systems.
+ *
+ * Typography styles are based on visual roles rather than HTML
+ * elements. Consumers can apply them to any appropriate element.
  */
+
+/* ========================================
+ * Primitive Typography Tokens
+ * ======================================== */
 
 :root {
   /* Font Families */
@@ -55,4 +65,143 @@
   --dc-tracking-normal: 0;
   --dc-tracking-wide: 0.025em;
   --dc-tracking-wider: 0.05em;
+}
+
+/* ========================================
+ * Font Family Utilities
+ * ======================================== */
+
+.dc-font-primary {
+  font-family: var(--dc-font-primary);
+}
+
+.dc-font-accent {
+  font-family: var(--dc-font-accent);
+}
+
+.dc-font-mono {
+  font-family: var(--dc-font-mono);
+}
+
+/* ========================================
+ * Display
+ * ======================================== */
+
+.dc-text-display {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-4xl);
+  font-weight: var(--dc-font-bold);
+  line-height: var(--dc-leading-tight);
+  letter-spacing: var(--dc-tracking-tight);
+}
+
+/* ========================================
+ * Headings
+ * ======================================== */
+
+.dc-text-heading-1 {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-3xl);
+  font-weight: var(--dc-font-bold);
+  line-height: var(--dc-leading-tight);
+  letter-spacing: var(--dc-tracking-tight);
+}
+
+.dc-text-heading-2 {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-2xl);
+  font-weight: var(--dc-font-semibold);
+  line-height: var(--dc-leading-snug);
+  letter-spacing: var(--dc-tracking-tight);
+}
+
+.dc-text-heading-3 {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-xl);
+  font-weight: var(--dc-font-semibold);
+  line-height: var(--dc-leading-snug);
+}
+
+.dc-text-heading-4 {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-lg);
+  font-weight: var(--dc-font-semibold);
+  line-height: var(--dc-leading-normal);
+}
+
+/* ========================================
+ * Body
+ * ======================================== */
+
+.dc-text-body-lg {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-lg);
+  font-weight: var(--dc-font-regular);
+  line-height: var(--dc-leading-relaxed);
+}
+
+.dc-text-body {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-md);
+  font-weight: var(--dc-font-regular);
+  line-height: var(--dc-leading-normal);
+}
+
+.dc-text-body-sm {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-sm);
+  font-weight: var(--dc-font-regular);
+  line-height: var(--dc-leading-normal);
+}
+
+/* ========================================
+ * Supporting Text
+ * ======================================== */
+
+.dc-text-caption {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-xs);
+  font-weight: var(--dc-font-regular);
+  line-height: var(--dc-leading-normal);
+}
+
+.dc-text-label {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-sm);
+  font-weight: var(--dc-font-medium);
+  line-height: var(--dc-leading-normal);
+}
+
+.dc-text-overline {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-xs);
+  font-weight: var(--dc-font-semibold);
+  line-height: var(--dc-leading-normal);
+  letter-spacing: var(--dc-tracking-wider);
+  text-transform: uppercase;
+}
+
+.dc-text-supporting {
+  font-family: var(--dc-font-primary);
+  font-size: var(--dc-text-sm);
+  font-weight: var(--dc-font-regular);
+  line-height: var(--dc-leading-normal);
+}
+
+/* ========================================
+ * Responsive Typography
+ * ======================================== */
+
+@media (min-width: 64rem) {
+  .dc-text-display {
+    font-size: var(--dc-text-5xl);
+  }
+
+  .dc-text-heading-1 {
+    font-size: var(--dc-text-4xl);
+  }
+
+  .dc-text-heading-2 {
+    font-size: var(--dc-text-3xl);
+  }
 }
