@@ -2,7 +2,7 @@ import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-
+import { runAxe } from "../../test/utils/axe";
 import { Button } from "./button";
 
 describe("Button", () => {
@@ -101,5 +101,24 @@ describe("Button", () => {
     await user.click(screen.getByRole("button"));
 
     expect(handleClick).not.toHaveBeenCalled();
+  });
+
+  it("should have no detectable accessibility violations", async () => {
+    const { container } = render(<Button>Save changes</Button>);
+
+    const results = await runAxe(container);
+
+    expect(results.violations).toHaveLength(0);
+  });
+
+  it("detects buttons without accessible names", async () => {
+    // oxlint-disable-next-line jsx-a11y/control-has-associated-label
+    const { container } = render(<button />);
+
+    const results = await runAxe(container);
+
+    expect(
+      results.violations.some((violation) => violation.id === "button-name"),
+    ).toBe(true);
   });
 });
