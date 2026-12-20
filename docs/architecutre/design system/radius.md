@@ -28,7 +28,7 @@ Consumers can override, replace, or ignore any radius value without modifying pa
 
 ## 2. Primitive Radius Tokens
 
-**Source:** `src/styles/tokens/radius.css`
+**Source:** `src/foundations/tokens/radius.css`
 
 Primitive radius tokens represent raw corner-rounding values organized into a compact scale from sharp corners to full pills or circles.
 
@@ -64,7 +64,7 @@ The scale avoids micro-increments like `2px` or `6px` in the base scale to preve
 
 ## 3. Semantic Radius Tokens
 
-**Source:** `src/styles/tokens/radius.css`
+**Source:** `src/foundations/tokens/radius.css`
 
 Semantic radius tokens represent contextual corner-rounding decisions consumed by DC-UI components.
 
@@ -130,7 +130,7 @@ If an expandable sheet or drawer reaches a full-screen or full-edge state where 
 
 ## 4. Customization and Overlay Behavior
 
-**Source:** `src/styles/tokens/radius.css`
+**Source:** `src/foundations/tokens/radius.css`
 
 Radius tokens are defined in `:root` and remain independent of color themes and appearances by default.
 
@@ -169,7 +169,7 @@ Consumers can also override an individual directional token directly when a spec
 The radius system follows this dependency direction:
 
 ```text
-Primitive Radius Tokens (src/styles/tokens/radius.css)
+Primitive Radius Tokens (src/foundations/tokens/radius.css)
        |
        | Provide reference values for
        v
@@ -191,12 +191,12 @@ Components consume semantic radius tokens exclusively, keeping curvature consist
 
 ## 6. Integration with the Token Entry Point
 
-**Source:** `src/styles/tokens/index.css`
+**Source:** `src/foundations/tokens/index.css`
 
 The radius stylesheet is imported alongside the color, typography, spacing, and layout token definitions:
 
 ```css
-/* src/styles/tokens/index.css */
+/* src/foundations/tokens/index.css */
 
 @import "./colors.css";
 @import "./typography.css";

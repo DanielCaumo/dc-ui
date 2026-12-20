@@ -27,7 +27,7 @@ Consumers can override, replace, or ignore any border token without modifying pa
 
 ## 2. Border Width Tokens
 
-**Source:** `src/styles/tokens/borders.css`
+**Source:** `src/foundations/tokens/borders.css`
 
 Border width tokens represent raw stroke thickness values organized into a four-step scale.
 
@@ -57,7 +57,7 @@ Pixel units (`px`) are used for border widths so thin strokes render crisply on 
 
 ## 3. Semantic Border Tokens
 
-**Source:** `src/styles/tokens/borders.css`
+**Source:** `src/foundations/tokens/borders.css`
 
 Semantic border tokens combine border width, border style, and semantic color references into reusable CSS border shorthands consumed by DC-UI components.
 
@@ -128,7 +128,7 @@ This keeps `borders.css` focused on structural geometry while allowing theme app
 
 ## 4. Customization
 
-**Source:** `src/styles/tokens/borders.css`
+**Source:** `src/foundations/tokens/borders.css`
 
 Border tokens are defined in `:root` and inherit theme-aware border colors automatically through `--dc-color-border`, `--dc-color-border-strong`, and `--dc-color-primary`.
 
@@ -161,11 +161,11 @@ Because semantic border tokens reference `--dc-color-border`, `--dc-color-border
 The border system follows this dependency direction:
 
 ```text
-Semantic Color Tokens (src/styles/tokens/colors.css)
+Semantic Color Tokens (src/foundations/tokens/colors.css)
        |
        | Supply theme-aware stroke colors
        v
-Border Width & Style Tokens (src/styles/tokens/borders.css)
+Border Width & Style Tokens (src/foundations/tokens/borders.css)
        |
        | Combine into
        v
@@ -187,12 +187,12 @@ Semantic border tokens define the standard structural border API, while contextu
 
 ## 6. Integration with the Token Entry Point
 
-**Source:** `src/styles/tokens/index.css`
+**Source:** `src/foundations/tokens/index.css`
 
 The border stylesheet is imported after `colors.css` so semantic border shorthands can reference `--dc-color-*` tokens cleanly:
 
 ```css
-/* src/styles/tokens/index.css */
+/* src/foundations/tokens/index.css */
 
 @import "./colors.css";
 @import "./typography.css";

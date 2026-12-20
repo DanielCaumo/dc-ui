@@ -308,7 +308,7 @@ The Tailwind integration is an additional styling interface, not a replacement f
 
 ## 9. File Organization
 
-Design token definitions and style integrations are organized under `src/styles`.
+Design token definitions and style integrations are organized under `src/foundations`.
 
 The token architecture separates each conceptual layer into its own CSS file.
 
@@ -316,7 +316,7 @@ Target structure:
 
 ```text
 src/
-└── styles/
+└── foundations/
     ├── tokens/
     │   ├── primitives.css
     │   ├── semantic.css

@@ -1,9 +1,8 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
@@ -16,11 +15,11 @@ export default defineConfig({
       entry: {
         index: "src/index.ts",
         button: "src/primitives/button/index.ts",
-        "button.css": "src/styles/entries/components/button.ts",
-        styles: "src/styles/entries/standalone.ts",
-        tailwind: "src/styles/entries/tailwind.ts",
-        "dc-tokens.css": "src/styles/entries/tokens.ts",
-        "dc-themes.css": "src/styles/entries/themes.ts",
+        "button.css": "src/foundations/entries/components/button.ts",
+        styles: "src/foundations/entries/standalone.ts",
+        tailwind: "src/foundations/entries/tailwind.ts",
+        "dc-tokens.css": "src/foundations/entries/tokens.ts",
+        "dc-themes.css": "src/foundations/entries/themes.ts",
       },
       formats: ["es"],
       fileName: (_format, entryName) => `${entryName}.js`,

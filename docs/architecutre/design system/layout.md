@@ -32,7 +32,7 @@ Consumers can override, replace, or ignore the public CSS custom properties and 
 
 ## 2. Layout Values and Tokens
 
-**Source:** `src/styles/layout.css`
+**Source:** `src/foundations/layout.css`
 
 The Layout stylesheet consolidates layout values, semantic dimensions, responsive behavior, and reusable utilities into a single foundation file.
 
@@ -157,7 +157,7 @@ CSS Custom Media may be evaluated in the future if build tooling and browser com
 
 ## 4. Layout Utilities
 
-**Source:** `src/styles/layout.css`
+**Source:** `src/foundations/layout.css`
 
 DC-UI provides reusable layout utilities for common application structures.
 
@@ -459,7 +459,7 @@ These utilities should be applied intentionally because overflow behavior can af
 
 ## 5. Spacing Integration
 
-**Source:** `src/styles/spacing.css`
+**Source:** `src/foundations/spacing.css`
 
 Layout utilities consume the existing semantic spacing tokens rather than defining a separate spacing scale.
 
@@ -566,7 +566,7 @@ The architecture establishes the following responsibilities:
 
 ## 8. Integration
 
-**Source:** `src/styles/index.css`
+**Source:** `src/foundations/index.css`
 
 The Layout foundation is imported through the main DC-UI styles entry point alongside the other foundations.
 
@@ -601,7 +601,7 @@ The initial Layout foundation is intentionally compact and focused on recurring 
 
 Key decisions:
 
-- **Single foundation stylesheet:** Layout values, semantic dimensions, responsive rules, and utilities are consolidated in `src/styles/layout.css`.
+- **Single foundation stylesheet:** Layout values, semantic dimensions, responsive rules, and utilities are consolidated in `src/foundations/layout.css`.
 - **Mobile-first behavior:** Narrow viewport values are the defaults, with structural adaptations applied at wider viewports.
 - **Shared breakpoint vocabulary:** Named breakpoint tokens provide project-wide references, while current media queries use literal values due to CSS custom property limitations.
 - **Semantic spacing integration:** Layout utilities consume existing semantic spacing tokens rather than introducing another spacing scale.

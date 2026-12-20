@@ -32,7 +32,6 @@
   },
   "devDependencies": {
     "@base-ui/react": "^1.9.0",
-    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -76,11 +75,12 @@
       "default": "./dist/button.css"
     },
     "./styles.css": {
-      "types": "./dist/types/styles.d.ts",
       "default": "./dist/styles.css"
     },
+    "./fonts.css": {
+      "default": "./dist/fonts.css"
+    },
     "./tailwind.css": {
-      "types": "./dist/types/styles.d.ts",
       "default": "./dist/tailwind.css"
     },
     "./dc-tokens.css": {

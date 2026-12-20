@@ -24,7 +24,7 @@ The color system also supports multiple themes and appearances, allowing consume
 
 ## 2. Primitive Color Tokens
 
-**Source:** `src/styles/tokens/colors.css`
+**Source:** `src/foundations/tokens/colors.css`
 
 Primitive tokens represent raw color values without contextual meaning.
 
@@ -69,7 +69,7 @@ Semantic tokens are responsible for that contract.
 
 ## 3. Semantic Color Tokens
 
-**Source:** `src/styles/themes/`
+**Source:** `src/foundations/themes/`
 
 Semantic tokens represent the contextual meaning of colors within an interface.
 
@@ -193,7 +193,7 @@ Represents informative messages and neutral notifications.
 
 ## 4. Theme and Appearance
 
-**Source:** `src/styles/themes/`
+**Source:** `src/foundations/themes/`
 
 Themes define the semantic color values used by DC-UI components.
 
