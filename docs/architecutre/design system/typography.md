@@ -28,7 +28,7 @@ The typography system remains independent of color themes and appearances by def
 
 ## 2. Font Loading and Default Typefaces
 
-**Source:** `src/styles/fonts/index.css`
+**Source:** `src/foundations/fonts/index.css`
 
 DC-UI uses Fontsource to bundle and self-host its default variable fonts. Rather than relying on external CDNs at runtime, `.woff2` assets are resolved and served alongside the application's assets.
 
@@ -44,7 +44,7 @@ Fontsource variable packages are declared as runtime dependencies:
 
 ### 2.2 Font Loading Configuration
 
-Font imports are centralized in `src/styles/fonts/index.css`:
+Font imports are centralized in `src/foundations/fonts/index.css`:
 
 ```css
 @import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
@@ -91,7 +91,7 @@ The accent and monospace families are optional typographic resources. They shoul
 
 ## 3. Primitive Typography Tokens
 
-**Source:** `src/styles/foundations/typography.css`
+**Source:** `src/foundations/foundations/typography.css`
 
 Primitive typography tokens represent raw typographic values without rigid contextual meaning.
 
@@ -310,7 +310,7 @@ Consumers can override these conventions in their own stylesheets when their app
 
 ## 7. Customization
 
-**Source:** `src/styles/foundations/typography.css`
+**Source:** `src/foundations/foundations/typography.css`
 
 All typography tokens and reusable styles are customizable through CSS.
 
@@ -391,7 +391,7 @@ This separation allows consumers to retain DC-UI's typography conventions while 
 The typography system is maintained in a single category stylesheet:
 
 ```text
-src/styles/
+src/foundations/
 ├── foundations/
 │   ├── index.css
 │   └── typography.css
@@ -415,7 +415,7 @@ src/styles/
 The foundations entrypoint imports the typography stylesheet:
 
 ```css
-/* src/styles/foundations/index.css */
+/* src/foundations/foundations/index.css */
 
 @import "./typography.css";
 ```

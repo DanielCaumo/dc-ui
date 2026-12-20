@@ -6,8 +6,8 @@ The DC-UI Elevation & Shadow System defines the spatial depth, stacking order, a
 
 It is organized across two complementary layers:
 
-- **Elevation & Shadow Contracts (`src/styles/tokens/elevation.css`):** defines stacking layer tokens (`z-index`) and establishes the shadow token contract (`--dc-shadow-*`) with neutral fallback values.
-- **Appearance-Aware Shadow Definitions (`src/styles/themes/*.css`):** defines concrete outer and inset shadow values per `appearance` (`light` and `dark`) within theme stylesheets so depth adapts naturally to light and dark surfaces.
+- **Elevation & Shadow Contracts (`src/foundations/tokens/elevation.css`):** defines stacking layer tokens (`z-index`) and establishes the shadow token contract (`--dc-shadow-*`) with neutral fallback values.
+- **Appearance-Aware Shadow Definitions (`src/foundations/themes/*.css`):** defines concrete outer and inset shadow values per `appearance` (`light` and `dark`) within theme stylesheets so depth adapts naturally to light and dark surfaces.
 
 Unlike typography or spacing tokens, concrete shadow values vary across `appearance` modes (`light` and `dark`) to preserve legible depth and surface separation under different luminance conditions.
 
@@ -26,7 +26,7 @@ Consumers can override, replace, or ignore any elevation or shadow token without
 
 ## 2. Elevation Tokens (Stacking Layers)
 
-**Source:** `src/styles/tokens/elevation.css`
+**Source:** `src/foundations/tokens/elevation.css`
 
 Elevation stacking tokens define ordered `z-index` tiers for layout planes, sticky elements, and floating overlays, preventing arbitrary `z-index` values across components.
 
@@ -56,7 +56,7 @@ DC-UI defines eight semantic stacking tokens:
 
 ## 3. Shadow Tokens & Appearance Variants
 
-**Sources:** `src/styles/tokens/elevation.css` (fallbacks) and `src/styles/themes/dc.css` (appearance variants)
+**Sources:** `src/foundations/tokens/elevation.css` (fallbacks) and `src/foundations/themes/dc.css` (appearance variants)
 
 Shadow tokens define outer depth projections (`none`, `sm`, `md`, `lg`) and a recessed inner shadow (`inset`) so surfaces communicate elevation above the plane or indentation below it.
 
@@ -81,10 +81,10 @@ Rather than creating arbitrary directional variants for every side, DC-UI enforc
 
 ### 3.3 Appearance-Based Definitions (`light` and `dark`)
 
-Because light and dark surfaces behave differently under shadow and contrast, concrete `--dc-shadow-*` tokens are declared per appearance (`[data-dc-appearance="light"]` and `[data-dc-appearance="dark"]`) within theme stylesheets, with neutral fallbacks in `src/styles/tokens/elevation.css`:
+Because light and dark surfaces behave differently under shadow and contrast, concrete `--dc-shadow-*` tokens are declared per appearance (`[data-dc-appearance="light"]` and `[data-dc-appearance="dark"]`) within theme stylesheets, with neutral fallbacks in `src/foundations/tokens/elevation.css`:
 
 ```css
-/* src/styles/themes/dc.css */
+/* src/foundations/themes/dc.css */
 
 [data-dc-theme="dc"][data-dc-appearance="light"] {
   --dc-shadow-none: none;
@@ -120,7 +120,7 @@ In `dark` appearance, combining deeper shadows with a subtle top inner highlight
 
 ## 4. Customization
 
-**Sources:** `src/styles/tokens/elevation.css` and `src/styles/themes/*.css`
+**Sources:** `src/foundations/tokens/elevation.css` and `src/foundations/themes/*.css`
 
 Consumers can customize stacking layers in `elevation.css` tokens or override shadow values per appearance in their theme or consumer stylesheets loaded after DC-UI styles:
 
@@ -144,11 +144,11 @@ Consumers can customize stacking layers in `elevation.css` tokens or override sh
 The elevation and shadow system follows this dependency direction:
 
 ```text
-Stacking & Shadow Fallback Tokens (src/styles/tokens/elevation.css)
+Stacking & Shadow Fallback Tokens (src/foundations/tokens/elevation.css)
        |
        | Overridden per appearance by
        v
-Theme Appearance Definitions (src/styles/themes/dc.css — light / dark)
+Theme Appearance Definitions (src/foundations/themes/dc.css — light / dark)
        |
        | Consumed by
        v
@@ -164,12 +164,12 @@ Theme stylesheets supply appearance-specific outer and inset shadows (`--dc-shad
 
 ## 6. Integration with Entry Points
 
-**Sources:** `src/styles/tokens/index.css` and `src/styles/themes/dc.css`
+**Sources:** `src/foundations/tokens/index.css` and `src/foundations/themes/dc.css`
 
 `elevation.css` is imported through the standard token entry point alongside the other token files:
 
 ```css
-/* src/styles/tokens/index.css */
+/* src/foundations/tokens/index.css */
 
 @import "./colors.css";
 @import "./typography.css";
@@ -180,7 +180,7 @@ Theme stylesheets supply appearance-specific outer and inset shadows (`--dc-shad
 @import "./elevation.css";
 ```
 
-Appearance-specific `--dc-shadow-*` definitions live inside each theme stylesheet (`src/styles/themes/dc.css`), paired with `[data-dc-theme="..."]` and `[data-dc-appearance="light" | "dark"]`.
+Appearance-specific `--dc-shadow-*` definitions live inside each theme stylesheet (`src/foundations/themes/dc.css`), paired with `[data-dc-theme="..."]` and `[data-dc-appearance="light" | "dark"]`.
 
 ---
 
@@ -188,7 +188,7 @@ Appearance-specific `--dc-shadow-*` definitions live inside each theme styleshee
 
 The initial elevation and shadow system establishes a structured, appearance-aware foundation for depth and layering in DC-UI:
 
-- **Separation of `z-index` and shadows:** Stacking tiers live in `src/styles/tokens/elevation.css`, while appearance-aware shadow values live in theme stylesheets (`src/styles/themes/*.css`).
+- **Separation of `z-index` and shadows:** Stacking tiers live in `src/foundations/tokens/elevation.css`, while appearance-aware shadow values live in theme stylesheets (`src/foundations/themes/*.css`).
 - **Appearance-aware shadows (`light` and `dark`):** Light mode favors subtle warm-tinted depth; dark mode pairs stronger drop shadows with a subtle top highlight and deeper inset contrast.
 - **Outer and opposing inset shadows:** Consistent outer shadow projection is paired with a recessed `--dc-shadow-inset` token rather than fragmented directional variants.
 - **Consumer flexibility:** Consumers can override stacking tiers, appearance-specific shadows, or fallback tokens independently without modifying DC-UI package files.

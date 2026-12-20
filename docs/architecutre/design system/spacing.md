@@ -25,7 +25,7 @@ Spacing tokens remain independent of color themes and appearances unless explici
 Consumers can customize spacing values without modifying package files.
 The addition of new semantic tokens should be driven by recurring component requirements rather than isolated use cases. 2. Primitive Spacing Tokens
 
-Source: src/styles/tokens/spacing.css
+Source: src/foundations/tokens/spacing.css
 
 Primitive spacing tokens represent raw spacing values organized into a compact scale inspired by increments of 4px.
 
@@ -62,7 +62,7 @@ Components must not consume primitive spacing tokens directly as their official 
 New primitive values should preserve the consistency and progression of the existing scale.
 Primitive tokens must not introduce contextual or component-specific naming. 3. Semantic Spacing Tokens
 
-Source: src/styles/tokens/spacing.css
+Source: src/foundations/tokens/spacing.css
 
 Semantic spacing tokens represent contextual spacing decisions consumed by DC-UI components.
 
@@ -133,7 +133,7 @@ Responsive changes must be centralized in the spacing token definitions.
 Components must not independently redefine the global responsive spacing contract.
 Adding, renaming, or removing public semantic spacing tokens must be treated as an API change. 4. Responsive Behavior and Customization
 
-Source: src/styles/tokens/spacing.css
+Source: src/foundations/tokens/spacing.css
 
 Unlike typography tokens, semantic spacing tokens are responsive by default.
 
@@ -235,7 +235,7 @@ The spacing system follows this dependency direction:
 
 text
 Primitive Spacing Tokens
-(src/styles/tokens/spacing.css)
+(src/foundations/tokens/spacing.css)
 |
 | Provide reference values for
 v
@@ -259,12 +259,12 @@ Components consume semantic spacing tokens exclusively, allowing DC-UI to mainta
 
 6. Integration with the Token Entry Point
 
-Source: src/styles/tokens/index.css
+Source: src/foundations/tokens/index.css
 
 The spacing stylesheet is imported alongside the existing color and typography token definitions.
 
 css
-/_ src/styles/tokens/index.css _/
+/_ src/foundations/tokens/index.css _/
 
 @import "./colors.css";
 @import "./typography.css";

@@ -98,7 +98,7 @@ This approach allows applications to change either dimension independently witho
 
 ## 3. Default Theme
 
-**Source:** `src/styles/themes/dc.css`
+**Source:** `src/foundations/themes/dc.css`
 
 DC-UI provides `dc` as its default theme.
 
@@ -257,7 +257,7 @@ This ensures that components can consume the same tokens regardless of the activ
 Themes are maintained independently in the themes directory.
 
 ```text
-src/styles/
+src/foundations/
 └── themes/
     ├── index.css
     └── dc.css
@@ -284,7 +284,7 @@ This keeps the visual identity and its appearance variations together.
 The themes entry point centralizes theme imports.
 
 ```css
-/* src/styles/themes/index.css */
+/* src/foundations/themes/index.css */
 
 @import "./dc.css";
 ```
@@ -556,7 +556,7 @@ This separation allows the same component implementation to work across differen
 The theme system follows a centralized organization:
 
 ```text
-src/styles/
+src/foundations/
 └── themes/
     ├── index.css
     └── dc.css
