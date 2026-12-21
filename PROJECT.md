@@ -305,20 +305,21 @@ dependencies without forcing consumers to change their application code.
 
 DC-UI uses native CSS and CSS Custom Properties as its primary styling infrastructure.
 
-Components should be styled using public design tokens, component-specific CSS classes, and reusable styling patterns. The styling implementation must remain independent of consumer-side CSS frameworks.
+Components are styled using public design tokens, component-specific CSS classes, and reusable styling patterns. The styling implementation remains independent of consumer-side CSS frameworks.
 
-The production build should distribute prebuilt component styles without requiring consuming applications to install or configure Tailwind CSS.
+The production build distributes prebuilt component styles through explicit CSS entry points. Consuming applications do not need to install or configure Tailwind CSS to use DC-UI's default styling.
 
-DC-UI supports two styling integrations:
+DC-UI provides the following styling capabilities:
 
-- **Standalone:** prebuilt styles are provided by DC-UI and work without Tailwind in the consuming application.
-- **Tailwind Integration:** consumers already using Tailwind CSS v4 can integrate DC-UI design tokens with Tailwind utilities while retaining DC-UI's default component styling.
+- **Standalone:** prebuilt styles are provided by DC-UI and work without Tailwind CSS in the consuming application.
+- **Tailwind Integration:** consumers already using Tailwind CSS v4 can expose DC-UI design tokens to Tailwind utilities while retaining DC-UI's default component styling.
+- **Optional Fonts:** bundled font families can be loaded separately from the default component styles.
 
 Tailwind CSS is an optional integration for consuming applications, not a dependency of the component styling implementation.
 
 CSS Custom Properties and design tokens are the primary public visual customization interface.
 
-The package should not inject styles implicitly when JavaScript components are imported. Stylesheet selection and distribution should remain explicit and predictable.
+The package must not inject styles implicitly when JavaScript components are imported. Stylesheet selection and distribution remain explicit and predictable.
 
 ---
 
@@ -326,16 +327,14 @@ The package should not inject styles implicitly when JavaScript components are i
 
 ### 4.1 Architectural Organization
 
-The source code should be organized by responsibility, separating visual
-components, interaction logic, and higher-level compositions.
+The source code should be organized by responsibility, separating foundations, visual components, interaction logic, and higher-level compositions.
 
 Proposed structure:
 
-```text
+```
 dc-ui/
 ├── src/
 │   ├── foundations/
-│   │   │
 │   │   ├── tokens/
 │   │   │   ├── index.css
 │   │   │   ├── borders.css
@@ -346,68 +345,53 @@ dc-ui/
 │   │   │   ├── radius.css
 │   │   │   ├── spacing.css
 │   │   │   └── typography.css
-│   │   │
 │   │   ├── themes/
 │   │   │   ├── index.css
 │   │   │   └── dc.css
-│   │   │
 │   │   ├── fonts/
 │   │   │   └── index.css
-│   │   │
-│   │   ├── entries/
-│   │   │   ├── styles.css
-│   │   │   ├── fonts.css
-│   │   │   ├── tailwind.css
-│   │   │   ├── dc-tokens.css
-│   │   │   └── dc-themes.css
-│   │   │
 │   │   └── icons/
 │   │
 │   ├── primitives/
-│   │   ├── button/
-│   │   │   ├── button.test.tsx
-│   │   │   └── button.tsx
-│   │   │
-│   │   ├── card/
-│   │   ├── dialog/
-│   │   └── input/
 │   │
 │   ├── components/
 │   │   ├── button/
 │   │   │   ├── button.css
 │   │   │   ├── button.test.tsx
 │   │   │   ├── button.tsx
-│   │   │   └── index.css
-│   │   │
-│   │   ├── card/
-│   │   ├── dialog/
-│   │   └── input/
+│   │   │   └── index.ts
+│   │   └── ...
 │   │
 │   ├── behaviors/
-│   │   ├── drag-and-drop/
-│   │   ├── sortable/
-│   │   ├── selection/
-│   │   └── resizable/
-│   │
 │   ├── compositions/
-│   │   ├── timeline/
-│   │   ├── kanban/
-│   │   ├── data-table/
-│   │   └── tree-view/
-│   │
 │   ├── hooks/
-│   └── utils/
+│   ├── utils/
+│   │
+│   └── entries/
+│       ├── index.ts
+│       ├── button.ts
+│       ├── all.css
+│       ├── foundations.css
+│       ├── fonts.css
+│       └── tailwind.css
 │
+├── manifests/
+│   ├── foundations.json
+│   └── components/
+│       └── button.json
+│
+├── scripts/
 ├── .storybook/
-├── tests/
 ├── package.json
 ├── vite.config.ts
 └── tsconfig.json
 ```
 
-This structure represents the intended architectural direction.
-Directories should be introduced as their corresponding functionality is
-implemented.
+The `entries` directory contains public distribution entry points, not component implementations. Component-specific styles remain alongside their respective components.
+
+The `manifests` directory contains metadata describing modules, their source files, and their dependencies. These manifests support selective source installation through the DC-UI CLI.
+
+Directories should be introduced as their corresponding functionality is implemented.
 
 ### 4.2 Component Architecture
 
@@ -537,47 +521,42 @@ compositions.
 
 ### 5.3 Styling Distribution and CLI
 
-JavaScript module selection and stylesheet selection are related but
-separate concerns. Importing a component should not require a separate
-CSS import beside every component, and importing the package should not
-implicitly inject all styles.
+JavaScript module distribution and stylesheet distribution are related but separate concerns.
 
-A dedicated CLI should initialize and maintain the styling integration
-for the consuming application. It should be able to:
+Importing a component must not implicitly inject its CSS. Consumers explicitly select the stylesheets required by their application.
 
-- Initialize DC-UI styling configuration.
-- Select and add components or compositions.
-- Resolve the styles required by selected modules.
-- Update a central generated stylesheet when modules are added or
-  removed.
-- Keep the generated stylesheet aligned with the installed DC-UI
-  package version.
+DC-UI provides the following CSS entry points:
 
-Conceptual usage:
+| Entry point             | Responsibility                                        |
+| ----------------------- | ----------------------------------------------------- |
+| `dc-ui/all.css`         | Foundations and styles for all implemented components |
+| `dc-ui/foundations.css` | Design tokens and theme definitions                   |
+| `dc-ui/fonts.css`       | Optional bundled font families                        |
+| `dc-ui/tailwind.css`    | Tailwind CSS v4 theme mappings                        |
+| `dc-ui/button.css`      | Isolated Button styles                                |
 
-```bash
-pnpm exec dc-ui init
-pnpm exec dc-ui add button
-pnpm exec dc-ui add kanban-board
-pnpm exec dc-ui remove button
-```
+The `all.css` entry point includes Foundations. Consumers should not import `foundations.css` alongside `all.css` unless they have a specific reason to do so.
 
-The CLI should maintain a consumer configuration describing the selected
-styling mode and modules. The exact configuration format and CLI command
-design can be defined during implementation.
+Component-specific CSS entry points allow consumers to select individual component styles instead of loading the complete stylesheet.
 
-Generated styles should reference the corresponding styles distributed
-by the installed npm package rather than copying and freezing their
-contents into the consumer project. This keeps style updates aligned
-with package updates and avoids maintaining duplicated CSS.
+The optional `fonts.css` entry point separates font loading from the default styling infrastructure. Consumers can use the system fonts or their own font families without importing DC-UI's bundled font stylesheet.
 
-The CLI must not silently modify application files during package
-installation. Consumers should explicitly run CLI commands to initialize
-or update generated styling files.
+The `tailwind.css` entry point only exposes DC-UI design tokens through Tailwind's `@theme inline` directive. It does not import the complete Tailwind framework, Preflight, or component styles.
+
+The DC-UI CLI should support module and stylesheet management for consumers who choose selective source installation. It should be able to:
+
+- Initialize the DC-UI configuration.
+- Selectively add or remove components and compositions.
+- Resolve dependencies declared in module manifests.
+- Resolve the Foundations and other dependencies required by selected modules.
+- Maintain the selected module and stylesheet configuration.
+- Avoid removing shared dependencies that are still required by other installed modules.
+
+The CLI must not silently modify application files during package installation. Consumers explicitly run CLI commands to initialize or update their integration.
 
 ### 5.4 Styling Modes
 
-DC-UI should initially support two styling modes:
+DC-UI supports two complementary styling modes.
 
 **Standalone**
 
@@ -585,24 +564,47 @@ DC-UI should initially support two styling modes:
 - Uses prebuilt DC-UI component styles.
 - Provides the default DC-UI visual identity.
 - Allows customization through consumer-owned tokens and themes.
+- Does not require Tailwind Preflight.
+
+Example:
+
+```
+@import "dc-ui/all.css";
+```
 
 **Tailwind Integration**
 
 - Targets consuming applications already using Tailwind CSS v4.
-- Exposes DC-UI semantic tokens as Tailwind theme values/utilities.
+- Exposes DC-UI design tokens as Tailwind theme values and utilities.
 - Retains the default DC-UI component styling.
-- Does not require consumers to rebuild every component using Tailwind
-  classes.
-- Must not duplicate Tailwind's Preflight or base styles
-  unnecessarily.
+- Does not require consumers to rebuild components using Tailwind classes.
+- Does not include or duplicate Tailwind Preflight.
 
-Both modes should share the same design tokens and visual source of
-truth. They are alternative integrations and should not be loaded
-together unless a specific supported use case requires it.
+Example:
 
-A fully unstyled mode is not a core requirement. Consumers who want
-unstyled primitives and full responsibility for presentation can use a
-headless library such as Base UI directly.
+```
+@import "tailwindcss";
+@import "dc-ui/all.css";
+@import "dc-ui/tailwind.css";
+```
+
+Both modes share the same design tokens and visual source of truth.
+
+The Tailwind integration is an additional capability, not a replacement for DC-UI's prebuilt component styles. In Tailwind-enabled applications, the component stylesheet and Tailwind bridge are used together.
+
+**Optional Fonts**
+
+Font loading is independent of both styling modes.
+
+Consumers who want to use the bundled DC-UI font families can import:
+
+```
+@import "dc-ui/fonts.css";
+```
+
+This stylesheet is not included in `all.css` or `foundations.css`.
+
+Consumers may instead use their own fonts or system font stacks.
 
 #### Additional Styling Principle
 
@@ -618,16 +620,17 @@ The production build should:
 
 - Use Vite Library Mode.
 - Generate ESM output.
-- Support multiple entry points.
+- Support multiple JavaScript and CSS entry points.
 - Preserve module boundaries where needed for tree-shaking.
 - Generate TypeScript declaration files.
 - Externalize React and React DOM.
 - Distribute component styles through explicit package entry points.
-- Configure package exports for public entry points.
+- Preserve the Tailwind bridge as a standalone stylesheet without processing its `@theme inline` directive as ordinary CSS.
+- Copy source files and manifests required by the selective installation workflow.
+- Configure package exports for public JavaScript and CSS entry points.
 - Avoid bundling unnecessary development dependencies.
 
-CommonJS is not an initial requirement and can be evaluated later based
-on consumer needs.
+CommonJS is not an initial requirement and can be evaluated later based on consumer needs.
 
 ### 5.6 Tree-Shaking
 
@@ -846,16 +849,15 @@ will be addressed during the theme implementation work.
 
 ### 6.6 Tailwind CSS v4 Integration
 
-DC-UI provides an integration with Tailwind CSS v4 through the
-`@theme inline` directive.
+DC-UI provides an optional integration with Tailwind CSS v4 through the `@theme inline` directive.
 
-Public DC-UI tokens retain the `--dc-` prefix. Tailwind theme variables
-follow Tailwind's required naming convention while preserving the DC-UI
-namespace.
+The integration is distributed through the `dc-ui/tailwind.css` package entry point.
+
+Public DC-UI tokens retain the `--dc-` prefix. Tailwind theme variables follow Tailwind's required naming convention while preserving the DC-UI namespace.
 
 Example:
 
-```css
+```
 @theme inline {
   --color-dc-primary: var(--dc-color-primary);
   --color-dc-secondary: var(--dc-color-secondary);
@@ -866,7 +868,7 @@ Example:
 
 This enables utilities such as:
 
-```html
+```
 <div class="bg-dc-primary">
   <!-- Content -->
 </div>
@@ -877,13 +879,15 @@ Integration principles:
 - Tailwind variables reference DC-UI public tokens.
 - Token values must not be duplicated unnecessarily.
 - Tailwind mappings must preserve the DC-UI namespace.
-- Tailwind integration must not change the public token naming
-  convention.
-- Consumers must be able to override the underlying DC-UI CSS Custom
+- Tailwind integration must not change the public token naming convention.
+- Consumers must be able to override the underlying DC-UI CSS Custom Properties.
 - Tailwind integration must remain optional.
 - The integration stylesheet must not include the complete Tailwind framework.
+- The integration stylesheet must not import or duplicate Tailwind Preflight.
 - The integration must not duplicate component styles already provided by DC-UI.
-- The bridge must expose public design tokens through @theme inline.
+- The bridge must expose public design tokens through `@theme inline`.
+
+Consumers using Tailwind CSS must import and configure Tailwind independently. DC-UI only provides the bridge between its public design tokens and Tailwind's theme system.
 
 ### 6.7 Customization and CSS Cascade
 

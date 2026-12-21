@@ -42,12 +42,29 @@ DC-UI is organized around five main areas:
 | Behaviors    | Reusable interaction logic such as sorting, selection, drag and drop, and keyboard navigation.  |
 | Compositions | Higher-level interface solutions such as timelines, data tables, Kanban boards, and tree views. |
 
+## Styling Architecture
+
+DC-UI uses native CSS and CSS Custom Properties as its primary styling infrastructure.
+
+Its component styles are distributed as prebuilt CSS, allowing applications to use the default DC-UI presentation without installing or configuring Tailwind CSS.
+
+The styling architecture provides:
+
+- **Standalone stylesheets** — Prebuilt styles for foundations and components.
+- **Modular stylesheets** — Individual entry points for foundations and specific components.
+- **Tailwind CSS v4 integration** — An optional bridge that exposes DC-UI design tokens as Tailwind utilities.
+- **Optional fonts** — Bundled font families that can be loaded independently.
+- **Theme customization** — CSS Custom Properties and theme presets that allow consumers to adapt the visual identity.
+
+JavaScript imports and CSS imports are kept separate. Importing a component does not implicitly inject its styles.
+
 ## Technology Stack
 
 - React
 - TypeScript
-- Base UI
-- Tailwind CSS v4
+- Base UI (internal headless primitives and interaction logic)
+- Native CSS and CSS Custom Properties
+- Tailwind CSS v4 (optional consumer integration)
 - Vite
 - pnpm
 - Vitest
@@ -58,9 +75,9 @@ DC-UI is organized around five main areas:
 
 _DC-UI is currently under active development._
 
-The initial development focuses on establishing the project infrastructure, package architecture, design foundations, theming system, and core components.
+The project is evolving through its foundational architecture, design system, package distribution, and initial component implementations.
 
-The toolkit is not yet ready for production use or public distribution.
+The package is not yet ready for stable production use or public distribution.
 
 ## Development
 
@@ -74,7 +91,7 @@ The toolkit is not yet ready for production use or public distribution.
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/dc-ui.git
+git clone https://github.com/DanielCaumo/dc-ui.git
 cd dc-ui
 ```
 
@@ -86,11 +103,14 @@ pnpm install
 
 ### Available Scripts
 
-| Command          | Description                              |
-| ---------------- | ---------------------------------------- |
-| `pnpm dev`       | Starts the Vite development environment. |
-| `pnpm build`     | Builds the library.                      |
-| `pnpm typecheck` | Runs TypeScript type checking.           |
+| Command          | Description                                                          |
+| ---------------- | -------------------------------------------------------------------- |
+| `pnpm dev`       | Starts the Vite development environment.                             |
+| `pnpm build`     | Builds the library and prepares its distribution files.              |
+| `pnpm typecheck` | Runs TypeScript type checking.                                       |
+| `pnpm lint`      | Runs static code analysis.                                           |
+| `pnpm test`      | Runs the automated test suite.                                       |
+| `pnpm check`     | Runs linting, type checking, tests, and production build validation. |
 
 ## Project Documentation
 
