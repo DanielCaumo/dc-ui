@@ -15,7 +15,8 @@
     }
   },
   "scripts": {
-    "build": "vite build && node scripts/clean-dist.mjs && tsc -p tsconfig.build.json && node scripts/copy-types.mjs",
+    "clean": "node scripts/clean-dist.mjs",
+    "build": "pnpm clean && vite build && tsc -p tsconfig.build.json && node scripts/copy-types.mjs && node scripts/copy-assets.mjs && node scripts/copy-source.mjs && node scripts/copy-manifests.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src scripts vite.config.ts",
@@ -23,7 +24,6 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "copy:types": "copy src/types/styles.d.ts dist/types/styles.d.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "peerDependencies": {
@@ -67,28 +67,15 @@
       "default": "./dist/index.js"
     },
     "./button": {
-      "types": "./dist/types/primitives/button/index.d.ts",
+      "types": "./dist/types/components/button/index.d.ts",
       "import": "./dist/button.js",
       "default": "./dist/button.js"
     },
-    "./button.css": {
-      "default": "./dist/button.css"
-    },
-    "./styles.css": {
-      "default": "./dist/styles.css"
-    },
-    "./fonts.css": {
-      "default": "./dist/fonts.css"
-    },
-    "./tailwind.css": {
-      "default": "./dist/tailwind.css"
-    },
-    "./dc-tokens.css": {
-      "default": "./dist/dc-tokens.css"
-    },
-    "./dc-themes.css": {
-      "default": "./dist/dc-themes.css"
-    }
+    "./all.css": "./dist/all.css",
+    "./foundations.css": "./dist/foundations.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./button.css": "./dist/button.css",
+    "./tailwind.css": "./dist/tailwind.css"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",

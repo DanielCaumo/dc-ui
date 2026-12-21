@@ -1,1 +1,1 @@
-export * from "./primitives/button";
+export * from "./components/button";
