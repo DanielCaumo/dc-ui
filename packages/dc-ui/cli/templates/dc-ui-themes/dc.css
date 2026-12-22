@@ -1,0 +1,16 @@
+/**
+ * DC-UI — Theme: dc
+ *
+ * Local overrides for the official DC-UI theme.
+ * Only declare the semantic tokens you want to override.
+ */
+
+/* Light appearance */
+[data-dc-theme="dc"][data-dc-appearance="light"] {
+  /* --dc-color-primary: #your-color; */
+}
+
+/* Dark appearance */
+[data-dc-theme="dc"][data-dc-appearance="dark"] {
+  /* --dc-color-primary: #your-color; */
+}

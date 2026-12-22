@@ -1,10 +1,6 @@
 {
-  "name": "dc-ui",
+  "name": "dc-ui-workspace",
   "version": "0.1.0",
-  "description": "A customizable React UI component library built around design tokens, flexible themes, and reusable components.",
-  "license": "MIT",
-  "author": "Daniel Caumo",
-  "type": "module",
   "private": true,
   "packageManager": "pnpm@12.29.0",
   "devEngines": {
@@ -15,20 +11,13 @@
     }
   },
   "scripts": {
-    "clean": "node scripts/clean-dist.mjs",
-    "build": "pnpm clean && vite build && tsc -p tsconfig.build.json && node scripts/copy-types.mjs && node scripts/copy-assets.mjs && node scripts/copy-source.mjs && node scripts/copy-manifests.mjs",
-    "dev": "vite",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src scripts vite.config.ts",
     "lint:fix": "oxlint --fix src scripts vite.config.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
-  },
-  "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
     "@base-ui/react": "^1.9.0",
@@ -47,39 +36,7 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
+    "vite-plugin-lib-inject-css": "^2.2.2",
     "vitest": "^5.1.2"
-  },
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/types/index.d.ts",
-  "files": [
-    "dist",
-    "LICENSE",
-    "THIRD-PARTY-LICENSES.md"
-  ],
-  "sideEffects": [
-    "**/*.css"
-  ],
-  "exports": {
-    ".": {
-      "types": "./dist/types/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
-    },
-    "./button": {
-      "types": "./dist/types/components/button/index.d.ts",
-      "import": "./dist/button.js",
-      "default": "./dist/button.js"
-    },
-    "./all.css": "./dist/all.css",
-    "./foundations.css": "./dist/foundations.css",
-    "./fonts.css": "./dist/fonts.css",
-    "./button.css": "./dist/button.css",
-    "./tailwind.css": "./dist/tailwind.css"
-  },
-  "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.1",
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1"
   }
 }

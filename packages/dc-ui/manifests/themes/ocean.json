@@ -1,0 +1,14 @@
+{
+  "name": "ocean",
+  "version": "0.1.0",
+  "type": "theme",
+  "files": ["foundations/themes/presets/ocean.css"],
+  "dependencies": {
+    "components": [],
+    "behaviors": [],
+    "primitives": [],
+    "hooks": [],
+    "utils": [],
+    "foundations": ["foundations"]
+  }
+}
