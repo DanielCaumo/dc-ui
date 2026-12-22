@@ -19,6 +19,10 @@ const filesToInitialize = [
     destination: projectConfig,
   },
   {
+    source: "dc-ui.css",
+    destination: path.join(currentDirectory, "src/styles/dc-ui.css"),
+  },
+  {
     source: "dc-ui-tokens.css",
     destination: path.join(currentDirectory, "src/styles/dc-ui-tokens.css"),
   },

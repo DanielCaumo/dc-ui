@@ -151,18 +151,18 @@ async function getCustomThemeNames() {
   }
 }
 
-async function registerThemeImport(content, importStatement) {
+function registerThemeImport(content, importStatement, marker) {
   if (content.split(/\r?\n/).some((line) => line.trim() === importStatement)) {
     return content;
   }
 
-  const marker = "/* Custom themes */";
-
-  if (content.includes(marker)) {
-    return content.replace(marker, `${marker}\n${importStatement}`);
+  if (!content.includes(marker)) {
+    throw new Error(
+      `The section "${marker}" was not found in the themes entry point.`,
+    );
   }
 
-  return `${content.trimEnd()}\n\n${marker}\n${importStatement}\n`;
+  return content.replace(marker, `${marker}\n${importStatement}`);
 }
 
 function unregisterThemeImport(content, importStatement) {
@@ -286,9 +286,10 @@ async function addOfficialTheme(name) {
   }
 
   const importStatement = officialThemeImport(name);
-  const updatedEntryPoint = await registerThemeImport(
+  const updatedEntryPoint = registerThemeImport(
     entryPointContent,
     importStatement,
+    "/* Official themes */",
   );
 
   const updatedManifest = {
@@ -356,9 +357,10 @@ async function createTheme(name) {
   await writeFile(themeFile, createThemeTemplate(name), { flag: "wx" });
 
   const importStatement = customThemeImport(name);
-  const updatedEntryPoint = await registerThemeImport(
+  const updatedEntryPoint = registerThemeImport(
     entryPointContent,
     importStatement,
+    "/* Custom themes */",
   );
 
   const updatedManifest = {

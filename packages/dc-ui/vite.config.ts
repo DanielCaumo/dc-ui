@@ -8,6 +8,7 @@ export default defineConfig({
         fonts: "src/entries/fonts.css",
         tailwind: "src/entries/tailwind.css",
         "themes/ocean": "src/entries/themes/ocean.css",
+        react: "src/react/index.ts",
       },
 
       formats: ["es"],
@@ -18,6 +19,7 @@ export default defineConfig({
     cssCodeSplit: true,
 
     rollupOptions: {
+      external: ["react", "react-dom", "react/jsx-runtime"],
       output: {
         assetFileNames: (assetInfo) => {
           if (assetInfo.name?.endsWith(".css")) {

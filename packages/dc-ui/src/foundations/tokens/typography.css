@@ -68,6 +68,26 @@
 }
 
 /* ========================================
+ * Semantic HTML Defaults
+ * ======================================== */
+
+body {
+  font-family: var(--dc-font-primary);
+}
+
+h1 {
+  font-family: var(--dc-font-accent);
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--dc-font-primary);
+}
+
+/* ========================================
  * Font Family Utilities
  * ======================================== */
 
