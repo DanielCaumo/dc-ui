@@ -1,0 +1,12 @@
+/**
+ * DC-UI — Styles Entry Point
+ *
+ * Centralizes DC-UI styles and consumer customizations.
+ * Import this file once in your application.
+ */
+
+@import "dc-ui/foundations.css";
+@import "dc-ui/fonts.css";
+
+@import "./dc-ui-tokens.css";
+@import "./dc-ui-themes/index.css";
