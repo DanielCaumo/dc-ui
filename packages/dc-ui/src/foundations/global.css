@@ -1,0 +1,23 @@
+/* Global reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+/* Theme application */
+
+[data-dc-theme][data-dc-appearance] {
+  display: flow-root;
+  min-height: 100vh;
+  color: var(--dc-color-text);
+  background-color: var(--dc-color-background);
+}

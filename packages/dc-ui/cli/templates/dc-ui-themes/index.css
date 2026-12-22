@@ -8,3 +8,6 @@
 /* Official themes */
 
 /* Custom themes */
+
+/* Default theme overrides */
+@import "./dc.css";
