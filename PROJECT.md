@@ -247,7 +247,7 @@ CSS Variables Public design token and theming interface
 Base UI Internal headless primitives and complex
 interactions
 
-pnpm Package management
+pnpm Package management (workspaces and multiple packages)
 
 Vitest Testing environment
 
@@ -327,105 +327,127 @@ The package must not inject styles implicitly when JavaScript components are imp
 
 ### 4.1 Architectural Organization
 
-The source code should be organized by responsibility, separating foundations, visual components, interaction logic, and higher-level compositions.
+The DC-UI repository is organized as a pnpm monorepo containing the base package and independently distributable module packages.
+
+The repository separates shared design infrastructure from independently installable interface solutions.
 
 Proposed structure:
 
-```
+```text
 dc-ui/
-├── src/
-│   ├── foundations/
-│   │   ├── tokens/
-│   │   │   ├── index.css
-│   │   │   ├── borders.css
-│   │   │   ├── breakpoints.css
-│   │   │   ├── colors.css
-│   │   │   ├── elevation.css
-│   │   │   ├── layout.css
-│   │   │   ├── radius.css
-│   │   │   ├── spacing.css
-│   │   │   └── typography.css
-│   │   ├── themes/
-│   │   │   ├── index.css
-│   │   │   └── dc.css
-│   │   ├── fonts/
-│   │   │   └── index.css
-│   │   └── icons/
+├── packages/
+│   ├── dc-ui/
+│   │   ├── src/
+│   │   │   ├── foundations/
+│   │   │   ├── core/
+│   │   │   ├── cli/
+│   │   │   └── entries/
+│   │   ├── manifests/
+│   │   └── package.json
 │   │
-│   ├── primitives/
+│   ├── button/
+│   │   ├── src/
+│   │   └── package.json
 │   │
-│   ├── components/
-│   │   ├── button/
-│   │   │   ├── button.css
-│   │   │   ├── button.test.tsx
-│   │   │   ├── button.tsx
-│   │   │   └── index.ts
-│   │   └── ...
+│   ├── accordion/
+│   │   ├── src/
+│   │   └── package.json
 │   │
-│   ├── behaviors/
-│   ├── compositions/
-│   ├── hooks/
-│   ├── utils/
-│   │
-│   └── entries/
-│       ├── index.ts
-│       ├── button.ts
-│       ├── all.css
-│       ├── foundations.css
-│       ├── fonts.css
-│       └── tailwind.css
-│
-├── manifests/
-│   ├── foundations.json
-│   └── components/
-│       └── button.json
+│   └── ...
 │
 ├── scripts/
 ├── .storybook/
+├── pnpm-workspace.yaml
 ├── package.json
 ├── vite.config.ts
 └── tsconfig.json
 ```
 
-The `entries` directory contains public distribution entry points, not component implementations. Component-specific styles remain alongside their respective components.
+The structure above is conceptual and may evolve as the package architecture is implemented.
 
-The `manifests` directory contains metadata describing modules, their source files, and their dependencies. These manifests support selective source installation through the DC-UI CLI.
+**Base Package (`dc-ui`)**
 
-Directories should be introduced as their corresponding functionality is implemented.
+The base package provides shared infrastructure used throughout the toolkit.
+
+Responsibilities include:
+
+- Foundations.
+- Primitive, semantic, and component design tokens.
+- Official theme presets.
+- Typography and optional bundled fonts.
+- Shared runtime functionality.
+- Shared internal utilities where appropriate.
+- Public CSS entry points for Foundations.
+- DC-UI CLI and project configuration tools.
+- Shared package metadata and infrastructure.
+
+Foundations are an integral part of the base package and are not distributed as an independent package.
+
+**Module Packages (`@dc-ui/*`)**
+
+Each independently installable module is distributed as its own npm package.
+
+Examples:
+
+- `@dc-ui/button`
+- `@dc-ui/accordion`
+- `@dc-ui/input`
+- `@dc-ui/dialog`
+
+Packages may represent primitives, components, behaviors, hooks, utilities, or compositions.
+
+Each module declares its required package dependencies through its own `package.json`.
+
+All library implementations and resources are consumed from installed packages in `node_modules`. They must not be copied into the consuming application's source directory.
+
+Consumer-owned token overrides and theme customizations are the exception and remain in the consuming application's source directory.
+
+The repository should preserve clear boundaries between shared infrastructure and independently distributable modules.
 
 ### 4.2 Component Architecture
 
-Each component should have its own directory containing its
-implementation, types, and public entry point.
+Each independently distributable module should have its own package and source directory within the monorepo.
+
+Components are organized by responsibility, with each component maintaining its implementation, types, styles, tests, and public entry point within its package.
 
 Example:
 
 ```text
-components/
+packages/
 └── button/
-    ├── button.tsx
-    ├── button.types.ts
-    └── index.ts
+    ├── src/
+    │   └── button/
+    │       ├── button.tsx
+    │       ├── button.types.ts
+    │       ├── button.css
+    │       ├── button.test.tsx
+    │       └── index.ts
+    └── package.json
 ```
 
-The same organizational principle should be applied to behaviors and
-compositions where appropriate.
+Each package should expose a clearly defined public API through its package entry point and package exports.
+
+The same organizational principle should be applied to primitives, behaviors, hooks, utilities, and compositions whenever they are independently distributable.
+
+Modules may depend on other modules when their functionality requires it. Such dependencies must be explicitly declared in their respective package manifests.
+
+Shared functionality that does not justify independent distribution should remain in the base package or an appropriate internal layer.
 
 ### 4.3 Separation of Responsibilities
 
-The architecture should maintain clear boundaries:
+The architecture should maintain clear boundaries between shared infrastructure and independently distributable modules:
 
-- Foundations provide design and styling infrastructure.
-- Components provide reusable visual elements.
-- Behaviors provide reusable interaction logic.
-- Compositions combine these capabilities into complete interface
-  solutions.
-- Hooks and utilities provide shared internal functionality.
+- **Foundations:** Provide the shared design system and styling infrastructure, including design tokens, typography, themes, and visual customization mechanisms. Foundations are part of the `dc-ui` base package and are shared by all compatible modules.
+- **Components and Primitives:** Provide reusable visual elements with consistent presentation, interaction patterns, and public APIs. They are distributed as independent packages.
+- **Behaviors:** Provide reusable interaction logic and functionality, distributed independently whenever appropriate.
+- **Compositions:** Combine components and behaviors into more complete interface solutions, distributed as independent packages.
+- **Hooks and Utilities:** Provide shared or specialized functionality. They may belong to the base package or be distributed independently depending on their purpose and reuse requirements.
 
 Avoid unnecessary dependencies between public modules.
 
-Shared internal functionality should live in appropriate internal layers
-rather than forcing unrelated public modules to depend on each other.
+Shared internal functionality should live in appropriate internal layers rather than forcing unrelated public modules to depend on each other.
+
+The base package must not depend on individual module packages. Module dependencies must follow an explicit and predictable dependency direction.
 
 ### 4.4 Generic Implementations
 
@@ -462,6 +484,309 @@ than forcing every component into the same abstraction.
 ---
 
 ## 5. Package Architecture and Distribution
+
+### 5.1 Distribution Model
+
+DC-UI follows a modular npm distribution model.
+
+The toolkit consists of:
+
+- A base package named `dc-ui`.
+- Independently installable module packages under the `@dc-ui` scope.
+
+The base package contains Foundations and shared infrastructure. Components, primitives, behaviors, hooks, utilities, and compositions are distributed through their respective module packages.
+
+Examples:
+
+```bash
+pnpm add @dc-ui/button
+pnpm add @dc-ui/accordion
+pnpm add @dc-ui/dialog
+```
+
+Installing a module automatically installs its required dependencies, including the compatible version of `dc-ui`.
+
+Consumers do not need to install the base package separately when it is already declared as a dependency of the requested module.
+
+Multiple modules can be installed in a single command:
+
+```bash
+pnpm add @dc-ui/button @dc-ui/accordion
+```
+
+The package manager is responsible for resolving, installing, updating, and removing package dependencies.
+
+DC-UI does not copy component source code into consuming applications as part of its installation process.
+
+All library code and resources remain inside installed packages in `node_modules`.
+
+Consumers who need to substantially modify the library implementation may maintain a fork and distribute their modified packages independently.
+
+### 5.2 Package Responsibilities
+
+**Base Package: `dc-ui`**
+
+The base package provides:
+
+- Foundations.
+- Design tokens.
+- Official themes.
+- Typography infrastructure.
+- Optional bundled fonts.
+- Shared runtime functionality.
+- Shared internal utilities.
+- Foundations CSS entry points.
+- Tailwind integration stylesheet.
+- DC-UI CLI.
+- Project configuration and customization management.
+
+The base package must not depend on individual component packages. This prevents circular dependencies and allows modules to be installed independently.
+
+**Module Packages: `@dc-ui/*`**
+
+Each module package provides its own implementation, public API, types, and associated stylesheets.
+
+Example:
+
+```text
+@dc-ui/button/
+├── package.json
+├── dist/
+│   ├── index.js
+│   ├── index.d.ts
+│   └── button.css
+```
+
+A module declares its required base package version through its dependencies:
+
+```json
+{
+  "name": "@dc-ui/button",
+  "version": "1.0.0",
+  "dependencies": {
+    "dc-ui": "^1.0.0"
+  }
+}
+```
+
+Additional module dependencies should be declared only when required.
+
+For example, a component may depend on another independently distributed module if its implementation genuinely requires it.
+
+### 5.3 Versioning and Compatibility
+
+DC-UI uses semantic versioning for the base package and all independently distributed modules.
+
+The following compatibility policy applies:
+
+- Modules within the same major release line must declare compatible major versions of the base package.
+- A new major version of the base package may introduce breaking changes to shared APIs.
+- Modules supporting the new major must declare the corresponding compatible base package range.
+- Consumers may install modules from different major release lines when their dependency requirements allow it.
+
+Example:
+
+```text
+@dc-ui/button@1.5.0
+└── dc-ui@^1.0.0
+
+@dc-ui/accordion@2.1.0
+└── dc-ui@^2.0.0
+```
+
+In this situation, the package manager may install two versions of `dc-ui` in the same consuming application.
+
+This is expected behavior and allows consumers to migrate between major versions gradually rather than requiring all modules to be upgraded simultaneously.
+
+Compatible modules should share a single compatible base package installation whenever possible.
+
+Package updates must remain explicit and controlled by the consuming application. Installing a new module must not automatically upgrade unrelated modules.
+
+### 5.4 Import Strategies
+
+DC-UI uses modular package imports as its official public import strategy.
+
+Example:
+
+```tsx
+import { Button } from "@dc-ui/button";
+import { Accordion } from "@dc-ui/accordion";
+```
+
+Each package exposes its own public API and associated type declarations.
+
+The package architecture must avoid requiring the base package to import or re-export every available module.
+
+This preserves independent installation, avoids unnecessary dependencies, and allows different modules to evolve independently.
+
+A centralized barrel package that depends on every module is not part of the initial distribution model.
+
+### 5.5 Styling Distribution and CLI
+
+JavaScript module distribution and stylesheet distribution are related but separate concerns.
+
+Importing a component must not implicitly inject its CSS.
+
+Consumers explicitly import the stylesheets required by their application.
+
+The base package provides shared styling infrastructure:
+
+| Entry point             | Responsibility                      |
+| ----------------------- | ----------------------------------- |
+| `dc-ui/foundations.css` | Design tokens and theme definitions |
+| `dc-ui/fonts.css`       | Optional bundled font families      |
+| `dc-ui/tailwind.css`    | Tailwind CSS v4 theme mappings      |
+
+Individual module packages provide their own component styles.
+
+Example:
+
+```tsx
+import { Button } from "@dc-ui/button";
+```
+
+```css
+@import "dc-ui/foundations.css";
+@import "@dc-ui/button/button.css";
+```
+
+The exact stylesheet export names may be adjusted during package implementation, but the separation between shared Foundations and module-specific styles must be preserved.
+
+The CLI is responsible for DC-UI-specific project configuration and customization management.
+
+It should support:
+
+- Initializing DC-UI consumer configuration.
+- Creating consumer-owned token override files.
+- Managing official theme overrides.
+- Creating and managing custom themes.
+- Listing and inspecting available modules.
+- Inspecting module dependency metadata.
+- Validating project configuration.
+- Providing information about installed modules and compatibility when possible.
+
+The CLI must not copy component, behavior, hook, utility, or composition implementations into the consuming application's `src` directory.
+
+Package installation and removal remain the responsibility of the package manager.
+
+The CLI must not maintain a second, conflicting source of truth for installed package dependencies.
+
+### 5.6 Styling Modes
+
+DC-UI supports two complementary styling modes.
+
+**Standalone**
+
+- Works without Tailwind CSS in the consuming application.
+- Uses prebuilt DC-UI stylesheets.
+- Provides the default DC-UI visual identity.
+- Allows customization through consumer-owned tokens and themes.
+- Does not require Tailwind Preflight.
+
+Example:
+
+```css
+@import "dc-ui/foundations.css";
+@import "@dc-ui/button/button.css";
+```
+
+**Tailwind Integration**
+
+- Targets consuming applications already using Tailwind CSS v4.
+- Exposes DC-UI design tokens as Tailwind theme values and utilities.
+- Retains the default DC-UI component styling.
+- Does not require consumers to rebuild components using Tailwind classes.
+- Does not include or duplicate Tailwind Preflight.
+
+Example:
+
+```css
+@import "tailwindcss";
+@import "dc-ui/foundations.css";
+@import "dc-ui/tailwind.css";
+@import "@dc-ui/button/button.css";
+```
+
+Both modes share the same design tokens and visual source of truth.
+
+Tailwind integration is an additional capability, not a replacement for DC-UI's prebuilt component styles.
+
+**Optional Fonts**
+
+Font loading is independent of both styling modes.
+
+Consumers who want to use the bundled DC-UI font families can import:
+
+```css
+@import "dc-ui/fonts.css";
+```
+
+This stylesheet is not included in the Foundations stylesheet.
+
+Consumers may instead use their own fonts or system font stacks.
+
+### 5.7 Build Configuration
+
+The repository must support building and packaging the base package and individual module packages independently.
+
+The build system should:
+
+- Use Vite Library Mode where appropriate.
+- Generate ESM output.
+- Generate TypeScript declaration files.
+- Externalize React and React DOM as peer dependencies for packages that use them.
+- Preserve module package boundaries.
+- Distribute component styles with their respective packages.
+- Distribute Foundations styles through the base package.
+- Preserve the Tailwind bridge as a standalone stylesheet without processing its `@theme inline` directive as ordinary CSS.
+- Include only the files required by each package.
+- Configure package exports for public JavaScript, types, and CSS entry points.
+- Avoid bundling unnecessary development dependencies.
+
+The base package and module packages must have independent package manifests and build outputs.
+
+The build process must ensure that module packages declare compatible dependencies on the base package and any other required modules.
+
+### 5.8 Tree-Shaking
+
+Individual module packages should support JavaScript tree-shaking through:
+
+- ESM output.
+- Named exports.
+- Appropriate `sideEffects` configuration.
+- Avoidance of unnecessary runtime dependencies.
+
+CSS distribution is managed separately through explicit stylesheet imports.
+
+Tree-shaking and package boundaries should be validated in real consuming applications.
+
+### 5.9 Package Configuration
+
+Initial package decisions:
+
+**Base package**
+
+- Package name: `dc-ui`.
+- Module format: ESM.
+- License: MIT.
+- Package manager: pnpm.
+- Distribution registry: npm.
+
+**Module packages**
+
+- Naming convention: `@dc-ui/{module}`.
+- Module format: ESM.
+- License: MIT.
+- Distribution registry: npm.
+- Base package compatibility declared through package dependencies.
+
+React and React DOM remain peer dependencies of packages that directly use them.
+
+All packages should follow the same release and compatibility policy while remaining independently installable.
+
+Packages should remain private or unpublished during development until they are ready for distribution.
+
+Before publication, package metadata, exports, build artifacts, dependencies, and licensing must be reviewed.
 
 ### 5.1 Distribution Model
 
@@ -727,33 +1052,26 @@ direction must not be reversed.
 
 ### 6.2 Token File Organization
 
-The three token layers should be maintained in separate CSS files to
-preserve separation of concerns and support future distribution
-flexibility.
+The three token layers should be maintained in separate CSS files to preserve separation of concerns and establish a clear dependency structure.
 
 A central token entry point imports the layers in dependency order:
 
 ```text
 foundations/
 └── tokens/
+    ├── breakpoints.css
     ├── colors.css
-    ├── layout.css
     ├── typography.css
     └── index.css
 ```
 
-The `index.css` file is responsible for importing the primitive,
-semantic, and component token files in that order.
+The `index.css` file is responsible for importing the token files .
 
-This organization may also support future selective distribution of
-token layers. Such distribution must account for dependencies between
-layers and will require corresponding package export and
-styling-distribution decisions. Separate files alone do not guarantee
-that a layer can be consumed independently.
+All token are part of the Foundations system and are distributed through the `dc-ui` base package.
 
-The exact physical organization may evolve during implementation, but
-the separation of responsibilities between the three layers should
-remain.
+The internal separation of token files does not imply independent package distribution. Any future decision to expose individual token layers must account for their dependencies and corresponding package export and styling-distribution requirements.
+
+The exact physical organization may evolve during implementation, but the separation of responsibilities and dependency direction between the three layers should remain.
 
 ### 6.3 Naming Conventions
 
@@ -1174,76 +1492,88 @@ project setup is complete.
 
 ### 10.3 Versioning and Releases
 
-Use semantic versioning for published package releases.
+All published packages should follow semantic versioning.
 
-- Major: breaking API changes.
-- Minor: backward-compatible functionality.
-- Patch: backward-compatible fixes.
+The release strategy must account for the independently versioned base package and module packages.
 
-New optional capabilities should preserve existing behavior by default
-whenever practical. Consumers control when to upgrade the npm
-dependency; package updates must not be treated as automatic changes to
-their applications.
+Version changes follow these rules:
 
-The milestone roadmap represents development stages and does not
-necessarily need to correspond exactly to published npm versions.
+- **Major:** Introduces breaking changes to the package's public API or compatibility contract.
+- **Minor:** Adds backward-compatible functionality.
+- **Patch:** Includes backward-compatible fixes and improvements.
+
+The `dc-ui` base package and each `@dc-ui/*` module maintain their own versions.
+
+Module packages must declare compatible `dc-ui` base package versions through their dependencies. Modules intended to work within the same major release should maintain compatible base package requirements.
+
+Different major versions may coexist in the same consuming application when their dependency requirements are incompatible. The package manager is responsible for resolving and installing the required versions.
+
+Installing or updating one module must not automatically update unrelated modules. Consumers control package upgrades through their package manager.
+
+New optional capabilities should preserve existing behavior by default whenever practical.
+
+The milestone roadmap represents development stages and does not necessarily correspond exactly to published npm package versions.
 
 ---
 
 ## 11. Roadmap
 
-### v0.1 --- Project Foundation
+### v0.1 — Project Foundation
 
-Establish the technical foundation of the project.
+Establish the technical and architectural foundation of the project.
 
 Scope:
 
 - Project infrastructure.
 - React and TypeScript configuration.
-- Vite library build.
+- Vite development and build environment.
 - Tailwind CSS v4 integration.
 - Base UI integration.
-- Package architecture and exports.
+- pnpm workspace configuration.
+- Monorepo and package architecture.
+- Base package and module package structure.
+- Package exports and dependency management.
 - Testing environment.
 - CI workflow.
 
-**Deliverable:** A functional and properly configured React toolkit
-project, ready for development.
+**Deliverable:** A functional monorepo with a properly configured base package and module distribution structure, ready for development.
 
-### v0.2 --- Design Foundations
+### v0.2 — Design Foundations
 
-Define the design system foundations.
+Define the shared design system foundations.
 
 Scope:
 
 - Design token architecture.
 - Primitive tokens.
 - Semantic tokens.
+- Component tokens.
 - Typography and layout foundations.
 - Theme presets.
 - Light and dark appearance.
 - Consumer customization mechanisms.
+- Foundations stylesheet distribution.
 
-**Deliverable:** A flexible design foundation with reusable tokens,
-theme presets, and a working customization system.
+**Deliverable:** A flexible design foundation distributed through the base package, with reusable tokens, theme presets, and a working customization system.
 
-### v0.3 --- Core Components
+### v0.3 — Core Components
 
-Develop the initial reusable interface components.
+Develop the initial set of independently distributable interface modules.
 
 Scope:
 
 - Core visual components.
 - Interactive components.
+- Individual module packages.
 - Consistent component APIs.
+- Module dependency management.
 - Accessibility.
 - Styling and customization.
 - Initial component tests.
 
-**Deliverable:** A functional set of reusable UI components ready for
-integration into React applications.
+**Deliverable:** A functional set of reusable UI modules that can be installed and integrated independently into React applications.
 
-### v0.4 --- Documentation
+### v0.4 — Documentation
 
 Establish the documentation and component development environment.
 
@@ -1253,31 +1583,32 @@ Scope:
 - Component stories.
 - Interactive examples.
 - API documentation.
-- Usage guidelines.
+- Installation and usage guidelines.
+- Package and dependency documentation.
 - Theming documentation.
 - Accessibility examples.
 
-**Deliverable:** A comprehensive interactive documentation and
-development environment.
+**Deliverable:** A comprehensive interactive documentation and development environment covering the base package and its modules.
 
-### v1.0 --- First Release
+### v1.0 — First Release
 
 Prepare the toolkit for its first stable distribution.
 
 Scope:
 
 - Review public APIs.
-- Validate package exports.
+- Validate base and module package exports.
 - Validate TypeScript declarations.
 - Verify tree-shaking.
 - Review dependencies and licensing.
 - Validate production CSS distribution.
+- Validate module dependency compatibility.
+- Validate independent package installation and upgrades.
 - Complete documentation.
 - Validate compatibility with supported React versions.
 - Prepare npm publication.
 
-**Deliverable:** The first stable, documented, and publishable DC-UI
-release.
+**Deliverable:** The first stable, documented, and publishable DC-UI release, with a modular package distribution system.
 
 ### Future Development
 
@@ -1293,12 +1624,10 @@ After the initial release, the toolkit may expand into additional areas:
 - File Explorer.
 - Workflow Builder.
 - Theme Builder.
-- DC-UI CLI improvements for module and stylesheet management.
+- DC-UI CLI improvements for module, dependency, and stylesheet management.
 - Additional documentation tools.
 
-These capabilities should be prioritized according to real-world reuse
-opportunities and should not unnecessarily delay the first stable
-release.
+These capabilities should be prioritized according to real-world reuse opportunities and should not unnecessarily delay the first stable release.
 
 ---
 
@@ -1306,11 +1635,12 @@ release.
 
 ### 12.1 Repository
 
-The project is maintained in a public GitHub repository.
+The project is maintained in a public GitHub repository organized as a pnpm monorepo.
 
 The repository should contain:
 
-- Source code.
+- Base package and module source code.
+- Package manifests and workspace configuration.
 - Documentation.
 - Architecture decisions.
 - Tests.
@@ -1330,17 +1660,14 @@ The board tracks:
 - Review.
 - Done.
 
-GitHub Issues represent individual tasks and deliverables, while
-milestones organize development into broader project stages.
+GitHub Issues represent individual tasks and deliverables, while milestones organize development into broader project stages.
 
 ### 12.3 Documentation Responsibilities
 
 Keep project documentation separated by purpose:
 
-- `README.md`: Public project introduction, installation, overview,
-  and quick start.
-- `PROJECT.md`: Product vision, architecture, technical decisions,
-  principles, and roadmap.
+- `README.md`: Public project introduction, installation, overview, and quick start.
+- `PROJECT.md`: Product vision, architecture, technical decisions, principles, and roadmap.
 - Storybook: Interactive component and solution documentation.
 - GitHub Issues: Individual development tasks and acceptance criteria.
 
@@ -1350,12 +1677,8 @@ Keep project documentation separated by purpose:
 
 DC-UI should evolve through real development needs.
 
-Every reusable solution should be designed to reduce duplicated work,
-improve consistency, and provide a reliable foundation for future
-applications.
+Every reusable solution should be designed to reduce duplicated work, improve consistency, and provide a reliable foundation for future applications.
 
-The toolkit should own generic interface functionality while allowing
-each consuming application to retain control over its business logic,
-content, and visual identity.
+The toolkit should own generic interface functionality while allowing each consuming application to retain control over its business logic, content, and visual identity.
 
 **Build once, reuse across projects, and improve continuously.**

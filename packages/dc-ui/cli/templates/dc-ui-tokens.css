@@ -1,0 +1,12 @@
+/**
+ * DC-UI — Token Overrides
+ *
+ * Customize the primitive design tokens provided by DC-UI here.
+ * Only declare the tokens you want to override.
+ *
+ * These overrides should be loaded after the DC-UI styles.
+ */
+
+:root {
+  /* Add your token overrides here. */
+}

@@ -1,6 +1,0 @@
-/* Foundations */
-@import "../foundations/tokens/index.css";
-@import "../foundations/themes/index.css";
-
-/* Components */
-@import "../components/button/button.css";

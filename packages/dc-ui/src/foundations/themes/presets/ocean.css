@@ -1,0 +1,29 @@
+[data-dc-theme="ocean"][data-dc-appearance="light"] {
+  --dc-color-primary: #2563a6;
+  --dc-color-primary-hover: #1e4f85;
+  --dc-color-on-primary: #ffffff;
+
+  --dc-color-background: #f5f9ff;
+  --dc-color-surface: #ffffff;
+
+  --dc-color-text: #25364a;
+  --dc-color-text-muted: #60748a;
+
+  --dc-color-border: #dce6f1;
+  --dc-color-focus-ring: #5795cf;
+}
+
+[data-dc-theme="ocean"][data-dc-appearance="dark"] {
+  --dc-color-primary: #80b8ed;
+  --dc-color-primary-hover: #a2cef5;
+  --dc-color-on-primary: #172536;
+
+  --dc-color-background: #172536;
+  --dc-color-surface: #25364a;
+
+  --dc-color-text: #edf4fc;
+  --dc-color-text-muted: #b3c5d8;
+
+  --dc-color-border: #40566d;
+  --dc-color-focus-ring: #80b8ed;
+}

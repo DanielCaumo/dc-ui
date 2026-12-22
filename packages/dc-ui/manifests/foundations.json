@@ -1,0 +1,26 @@
+{
+  "name": "foundations",
+  "version": "0.1.0",
+  "type": "foundation",
+  "files": [
+    "foundations/tokens/index.css",
+    "foundations/tokens/breakpoints.css",
+    "foundations/tokens/colors.css",
+    "foundations/tokens/spacing.css",
+    "foundations/tokens/typography.css",
+    "foundations/tokens/layout.css",
+    "foundations/tokens/radius.css",
+    "foundations/tokens/borders.css",
+    "foundations/tokens/elevation.css",
+    "foundations/themes/index.css",
+    "foundations/themes/dc.css"
+  ],
+  "dependencies": {
+    "components": [],
+    "behaviors": [],
+    "primitives": [],
+    "hooks": [],
+    "utils": [],
+    "foundations": []
+  }
+}

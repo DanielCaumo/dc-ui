@@ -36,11 +36,42 @@ DC-UI is organized around five main areas:
 
 | Area         | Responsibility                                                                                  |
 | ------------ | ----------------------------------------------------------------------------------------------- |
-| Foundations  | Design tokens, themes, appearances, typography, icons, and visual foundations.                  |
+| Foundations  | Shared design tokens, themes, appearances, typography, icons, and visual foundations.           |
 | Primitives   | Basic visual building blocks such as buttons, separators, spinners, and skeletons.              |
 | Components   | Interactive UI elements such as inputs, dialogs, selects, and tooltips.                         |
 | Behaviors    | Reusable interaction logic such as sorting, selection, drag and drop, and keyboard navigation.  |
 | Compositions | Higher-level interface solutions such as timelines, data tables, Kanban boards, and tree views. |
+
+These areas describe the toolkit's conceptual organization. Independently distributable modules are published as individual npm packages, while shared Foundations are provided by the base package.
+
+## Package Architecture
+
+DC-UI follows a modular package distribution model.
+
+The distribution consists of a base package and independently installable module packages:
+
+| Package    | Responsibility                                                                                           |
+| ---------- | -------------------------------------------------------------------------------------------------------- |
+| `dc-ui`    | Shared Foundations, design tokens, themes, typography, styling infrastructure, and common functionality. |
+| `@dc-ui/*` | Independently installable modules, including components and other reusable interface solutions.          |
+
+Consumers install only the modules required by their applications. Required shared dependencies are declared by each module and resolved by the package manager.
+
+For example, installing a Button module:
+
+```bash
+pnpm add @dc-ui/button
+```
+
+Installing multiple modules:
+
+```bash
+pnpm add @dc-ui/button @dc-ui/accordion
+```
+
+Each module maintains its own version and declares its compatibility requirements with the base package.
+
+This approach allows applications to adopt DC-UI incrementally without requiring the installation of the entire component collection.
 
 ## Styling Architecture
 
@@ -50,13 +81,15 @@ Its component styles are distributed as prebuilt CSS, allowing applications to u
 
 The styling architecture provides:
 
-- **Standalone stylesheets** — Prebuilt styles for foundations and components.
-- **Modular stylesheets** — Individual entry points for foundations and specific components.
+- **Standalone stylesheets** — Prebuilt styles for Foundations and individual modules.
+- **Modular stylesheets** — Separate entry points for shared Foundations and specific modules.
 - **Tailwind CSS v4 integration** — An optional bridge that exposes DC-UI design tokens as Tailwind utilities.
 - **Optional fonts** — Bundled font families that can be loaded independently.
 - **Theme customization** — CSS Custom Properties and theme presets that allow consumers to adapt the visual identity.
 
-JavaScript imports and CSS imports are kept separate. Importing a component does not implicitly inject its styles.
+Component JavaScript entry points automatically include their associated CSS, ensuring that component styles are loaded when imported. Standalone CSS exports are also available for applications that need direct control over stylesheet loading.
+
+Foundations styles are provided by the `dc-ui` base package, while component styles are distributed alongside their respective modules.
 
 ## Technology Stack
 
@@ -66,7 +99,7 @@ JavaScript imports and CSS imports are kept separate. Importing a component does
 - Native CSS and CSS Custom Properties
 - Tailwind CSS v4 (optional consumer integration)
 - Vite
-- pnpm
+- pnpm Workspaces
 - Vitest
 - React Testing Library
 - Storybook
@@ -75,9 +108,9 @@ JavaScript imports and CSS imports are kept separate. Importing a component does
 
 _DC-UI is currently under active development._
 
-The project is evolving through its foundational architecture, design system, package distribution, and initial component implementations.
+The project is evolving through its foundational architecture, modular package distribution, design system, and initial component implementations.
 
-The package is not yet ready for stable production use or public distribution.
+The packages are not yet ready for stable production use or public distribution.
 
 ## Development
 
@@ -95,7 +128,7 @@ git clone https://github.com/DanielCaumo/dc-ui.git
 cd dc-ui
 ```
 
-Install dependencies:
+Install workspace dependencies:
 
 ```bash
 pnpm install
@@ -103,14 +136,14 @@ pnpm install
 
 ### Available Scripts
 
-| Command          | Description                                                          |
-| ---------------- | -------------------------------------------------------------------- |
-| `pnpm dev`       | Starts the Vite development environment.                             |
-| `pnpm build`     | Builds the library and prepares its distribution files.              |
-| `pnpm typecheck` | Runs TypeScript type checking.                                       |
-| `pnpm lint`      | Runs static code analysis.                                           |
-| `pnpm test`      | Runs the automated test suite.                                       |
-| `pnpm check`     | Runs linting, type checking, tests, and production build validation. |
+| Command                             | Description                             |
+| ----------------------------------- | --------------------------------------- |
+| `pnpm --filter dc-ui build`         | Builds the core package.                |
+| `pnpm --filter @dc-ui/button build` | Builds the Button package.              |
+| `pnpm typecheck`                    | Runs TypeScript type checking.          |
+| `pnpm lint`                         | Runs static code analysis.              |
+| `pnpm test`                         | Runs the automated test suite.          |
+| `pnpm check`                        | Runs linting, type checking, and tests. |
 
 ## Project Documentation
 

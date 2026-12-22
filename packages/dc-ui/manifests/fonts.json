@@ -1,0 +1,14 @@
+{
+  "name": "fonts",
+  "version": "0.1.0",
+  "type": "foundation",
+  "files": ["foundations/fonts/index.css"],
+  "dependencies": {
+    "components": [],
+    "behaviors": [],
+    "primitives": [],
+    "hooks": [],
+    "utils": [],
+    "foundations": []
+  }
+}
