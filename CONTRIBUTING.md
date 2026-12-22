@@ -11,7 +11,7 @@ This document describes the development conventions, code quality standards, tes
 - Node.js
 - pnpm
 
-Use the package manager version specified in `package.json`.
+Use the Node.js and pnpm versions specified in the project configuration.
 
 ### Installation
 
@@ -20,6 +20,23 @@ Clone the repository and install the dependencies:
 ```bash
 pnpm install
 ```
+
+## Project Structure
+
+DC-UI is organized as a pnpm monorepo.
+
+- `packages/dc-ui`: Core package containing shared foundations, design tokens, themes, and CLI tooling.
+- `packages/*`: Independently installable component packages under the `@dc-ui` scope.
+
+### Architecture Guidelines
+
+- Keep library implementation code inside its respective package.
+- Shared foundations and styling infrastructure belong in `packages/dc-ui`.
+- Component-specific implementations belong in their respective component packages.
+- Keep primitives and styled components organized separately within component packages.
+- Do not copy library implementation source into consumer projects.
+- Consumer-owned token overrides and custom themes should remain in the consumer project.
+- Official themes must be distributed through the core package.
 
 ## Code Quality
 
@@ -44,7 +61,7 @@ pnpm lint:fix
 The project uses the following Oxlint plugins:
 
 - `eslint`: General JavaScript rules.
-- `typescript`: TypeScript-specific rules.
+- `typescript`: TypeScript-specific rules and validation.
 - `react`: React-specific rules and Hooks validation.
 - `jsx-a11y`: JSX accessibility rules.
 - `unicorn`: Additional code quality and best practices.
@@ -109,18 +126,48 @@ No global coverage thresholds are enforced at this stage.
 - Avoid testing implementation details.
 - Consider visual testing separately when DOM-based tests are insufficient.
 
-## Validation
+## Build
 
-Before submitting changes, run the following checks:
+Each package has its own build process.
+
+Build the core package:
 
 ```bash
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm build
+pnpm --filter dc-ui build
 ```
 
-All four commands must complete successfully.
+Build a component package:
+
+```bash
+pnpm --filter @dc-ui/button build
+```
+
+When modifying shared foundations or package-level build configuration, verify the affected packages.
+
+## Validation
+
+Before submitting changes, run the project's complete validation command:
+
+```bash
+pnpm check
+```
+
+This command runs:
+
+- Linting
+- TypeScript type checking
+- Tests
+
+Additionally, build every package affected by your changes.
+
+For changes affecting both the core package and the Button component, run:
+
+```bash
+pnpm --filter dc-ui build
+pnpm --filter @dc-ui/button build
+```
+
+All applicable checks and builds must complete successfully before submitting a pull request.
 
 Use `pnpm test:coverage` when evaluating test coverage.
 
@@ -133,6 +180,7 @@ Use `pnpm test:coverage` when evaluating test coverage.
 - Consider accessibility when implementing or modifying components.
 - Avoid introducing dependencies without a clear justification.
 - Update documentation when introducing or changing public APIs or development conventions.
+- Keep package dependencies explicit and aligned with the monorepo architecture.
 
 ## Pull Requests
 
@@ -140,4 +188,4 @@ Use `pnpm test:coverage` when evaluating test coverage.
 - Keep pull requests focused on a single issue or objective.
 - Include a brief description of the changes.
 - Reference the related issue.
-- Ensure all validation checks pass before requesting review.
+- Ensure all applicable validation checks and builds pass before requesting review.
