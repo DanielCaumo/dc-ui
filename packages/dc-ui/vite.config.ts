@@ -7,6 +7,7 @@ export default defineConfig({
         foundations: "src/entries/foundations.css",
         fonts: "src/entries/fonts.css",
         tailwind: "src/entries/tailwind.css",
+        "themes/ocean": "src/entries/themes/ocean.css",
       },
 
       formats: ["es"],

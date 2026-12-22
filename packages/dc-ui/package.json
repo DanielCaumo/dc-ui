@@ -7,16 +7,21 @@
   "type": "module",
   "files": [
     "dist",
+    "cli",
     "LICENSE",
     "THIRD-PARTY-LICENSES.md"
   ],
   "sideEffects": [
     "**/*.css"
   ],
+  "bin": {
+    "dc-ui": "./cli/index.mjs"
+  },
   "exports": {
     "./foundations.css": "./dist/foundations.css",
     "./fonts.css": "./dist/fonts.css",
-    "./tailwind.css": "./dist/tailwind.css"
+    "./tailwind.css": "./dist/tailwind.css",
+    "./themes/ocean.css": "./dist/themes/ocean.css"
   },
   "scripts": {
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
