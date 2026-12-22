@@ -49,5 +49,8 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Build
-        run: pnpm build
+      - name: Build core
+        run: pnpm --filter dc-ui build
+
+      - name: Build button
+        run: pnpm --filter @dc-ui/button build
