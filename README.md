@@ -55,23 +55,156 @@ The distribution consists of a base package and independently installable module
 | `dc-ui`    | Shared Foundations, design tokens, themes, typography, styling infrastructure, and common functionality. |
 | `@dc-ui/*` | Independently installable modules, including components and other reusable interface solutions.          |
 
-Consumers install only the modules required by their applications. Required shared dependencies are declared by each module and resolved by the package manager.
+Consumers install the core package and only the modules required by their applications.
 
-For example, installing a Button module:
+Each component package declares `dc-ui` as a dependency, so the package manager resolves the required core package automatically. Installing the core explicitly first is recommended because it makes the setup process and CLI availability clear.
+
+For example, installing the core and Button module:
+
+```bash
+pnpm add dc-ui
+pnpm add @dc-ui/button
+```
+
+Additional modules can be installed individually or together as they become available:
 
 ```bash
 pnpm add @dc-ui/button
 ```
 
-Installing multiple modules:
-
-```bash
-pnpm add @dc-ui/button @dc-ui/accordion
-```
-
 Each module maintains its own version and declares its compatibility requirements with the base package.
 
 This approach allows applications to adopt DC-UI incrementally without requiring the installation of the entire component collection.
+
+## Consumer Setup
+
+This section describes how to install and configure DC-UI in an existing React application.
+
+### Requirements
+
+- Node.js
+- pnpm
+- React 18 or React 19
+- React DOM 18 or React DOM 19
+
+### 1. Install DC-UI
+
+Install the core package:
+
+```bash
+pnpm add dc-ui
+```
+
+Install the required component packages:
+
+```bash
+pnpm add @dc-ui/button
+```
+
+Component packages declare the core package as a dependency. The package manager resolves it automatically if it is not already installed.
+
+### 2. Initialize DC-UI
+
+Run the initialization command from the consumer project root:
+
+```bash
+pnpm exec dc-ui init
+```
+
+The CLI creates the following files:
+
+```text
+dc-ui.json
+src/
+└── styles/
+    ├── dc-ui.css
+    ├── dc-ui-tokens.css
+    └── dc-ui-themes/
+        ├── index.css
+        └── dc.css
+```
+
+These files belong to the consumer application and provide its customization entry points.
+
+The CLI does not copy DC-UI implementation files into the application. Library components, foundations, and official themes remain installed in `node_modules`.
+
+Initialization does not overwrite existing files. If a target file already exists, the CLI skips it.
+
+### 3. Import the central stylesheet
+
+The generated `src/styles/dc-ui.css` file centralizes DC-UI styles and consumer customizations.
+
+It imports:
+
+- Shared Foundations.
+- Optional default fonts.
+- Consumer token overrides.
+- Registered official and custom themes.
+
+Import the central stylesheet once from the application's main CSS entry point:
+
+```css
+/* src/index.css */
+@import "./styles/dc-ui.css";
+```
+
+The central stylesheet is the recommended integration point for the consumer application.
+
+### 4. Use a component
+
+Import components directly from their respective packages:
+
+```tsx
+import { Button } from "@dc-ui/button";
+
+export function App() {
+  return <Button variant="primary">Continue</Button>;
+}
+```
+
+The component JavaScript entry point automatically imports its associated CSS. No additional component stylesheet import is required when using this entry point.
+
+Components can also expose dedicated entry points for primitives, components, and standalone stylesheets.
+
+For example, the Button package provides:
+
+| Export                         | Purpose                          |
+| ------------------------------ | -------------------------------- |
+| `@dc-ui/button`                | Main component entry point.      |
+| `@dc-ui/button/components`     | Component exports.               |
+| `@dc-ui/button/primitives`     | Primitive exports.               |
+| `@dc-ui/button/components.css` | Standalone component stylesheet. |
+
+Use the standalone stylesheet export only when you need direct control over stylesheet loading. Avoid loading the same component styles twice.
+
+### 5. Configure a theme
+
+DC-UI provides a React integration through `dc-ui/react`.
+
+The `ThemeProvider` applies `data-dc-theme` and `data-dc-appearance` attributes to its single child element. It does not create an additional DOM wrapper.
+
+```tsx
+import { ThemeProvider } from "dc-ui/react";
+
+function App() {
+  return (
+    <ThemeProvider theme="ocean" appearance="light">
+      <main>
+        <h1>My application</h1>
+      </main>
+    </ThemeProvider>
+  );
+}
+```
+
+The child must be a single valid React element capable of receiving the two data attributes. Use a DOM element such as `main`, `div`, or `section`.
+
+Supported appearance values:
+
+- `light`
+- `dark`
+
+The theme name is a string. DC-UI includes the default `dc` theme and can register additional official or custom themes.
 
 ## Styling Architecture
 
@@ -90,6 +223,148 @@ The styling architecture provides:
 Component JavaScript entry points automatically include their associated CSS, ensuring that component styles are loaded when imported. Standalone CSS exports are also available for applications that need direct control over stylesheet loading.
 
 Foundations styles are provided by the `dc-ui` base package, while component styles are distributed alongside their respective modules.
+
+### Customizing design tokens
+
+The initialization command creates:
+
+```text
+src/styles/dc-ui-tokens.css
+```
+
+Use this file to override global token values without modifying the package implementation.
+
+For example:
+
+```css
+:root {
+  --dc-color-primary: #687642;
+  --dc-radius-md: 8px;
+}
+```
+
+Only declare the tokens you want to customize. Other values continue using the DC-UI defaults.
+
+Global overrides apply to tokens that are not explicitly redefined by the active theme. When a theme defines its own value for a token, customize that value in the corresponding theme stylesheet instead.
+
+### Customizing the default theme
+
+The default theme is `dc`.
+
+Its consumer-specific stylesheet is:
+
+```text
+src/styles/dc-ui-themes/dc.css
+```
+
+Use the light and dark selectors to override theme-specific semantic tokens:
+
+```css
+[data-dc-theme="dc"][data-dc-appearance="light"] {
+  --dc-color-primary: #687642;
+}
+
+[data-dc-theme="dc"][data-dc-appearance="dark"] {
+  --dc-color-primary: #9eaa70;
+}
+```
+
+This file is consumer-owned and is not overwritten by package updates.
+
+### Adding an official theme
+
+Use the CLI to register an official theme:
+
+```bash
+pnpm exec dc-ui theme add ocean
+```
+
+The command registers the theme stylesheet in `src/styles/dc-ui-themes/index.css` and updates `dc-ui.json`.
+
+Official theme implementation files remain inside the installed `dc-ui` package. The CLI does not copy them into the consumer project.
+
+### Creating a custom theme
+
+Create a custom theme using:
+
+```bash
+pnpm exec dc-ui theme create corporate
+```
+
+The command:
+
+1. Creates `src/styles/dc-ui-themes/corporate.css`.
+2. Registers its import in `src/styles/dc-ui-themes/index.css`.
+3. Updates the custom theme list in `dc-ui.json`.
+
+The generated stylesheet includes separate selectors for light and dark appearances:
+
+```css
+[data-dc-theme="corporate"][data-dc-appearance="light"] {
+  /* --dc-color-primary: #your-color; */
+}
+
+[data-dc-theme="corporate"][data-dc-appearance="dark"] {
+  /* --dc-color-primary: #your-color; */
+}
+```
+
+Customize the semantic tokens required by your visual identity.
+
+The custom theme can then be activated through the `ThemeProvider`:
+
+```tsx
+<ThemeProvider theme="corporate" appearance="light">
+  <main>
+    <App />
+  </main>
+</ThemeProvider>
+```
+
+### Removing a theme
+
+Remove a registered theme with:
+
+```bash
+pnpm exec dc-ui theme remove ocean
+```
+
+For an official theme, this unregisters its stylesheet import and updates `dc-ui.json`. The package implementation remains installed in `node_modules`.
+
+For a custom theme, the CLI also deletes its CSS file. Custom theme removal requires interactive confirmation. To skip the confirmation:
+
+```bash
+pnpm exec dc-ui theme remove corporate --yes
+```
+
+The default `dc` theme is reserved and cannot be removed.
+
+## CLI Reference
+
+The DC-UI CLI is included in the `dc-ui` package.
+
+Run commands from the consumer project root using `pnpm exec dc-ui`.
+
+### Available commands
+
+| Command                                     | Description                                                       |
+| ------------------------------------------- | ----------------------------------------------------------------- |
+| `pnpm exec dc-ui init`                      | Initialize DC-UI in the current project.                          |
+| `pnpm exec dc-ui theme list`                | List default, registered, and available official themes.          |
+| `pnpm exec dc-ui theme add <name>`          | Register an available official theme.                             |
+| `pnpm exec dc-ui theme create <name>`       | Create and register a custom theme.                               |
+| `pnpm exec dc-ui theme remove <name>`       | Unregister a theme. Custom themes are deleted after confirmation. |
+| `pnpm exec dc-ui theme remove <name> --yes` | Remove a theme without interactive confirmation.                  |
+| `pnpm exec dc-ui --help`                    | Display CLI usage information.                                    |
+| `pnpm exec dc-ui --version`                 | Display the installed CLI version.                                |
+
+Theme names must:
+
+- Start with a lowercase letter.
+- Contain only lowercase letters, numbers, and hyphens.
+- Use hyphens to separate words when needed.
+
+The name `dc` is reserved for the default theme.
 
 ## Technology Stack
 
