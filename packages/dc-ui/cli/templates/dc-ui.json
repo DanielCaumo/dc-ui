@@ -3,13 +3,6 @@
   "version": "0.1.0",
   "type": "project",
   "description": "DC-UI project configuration",
-  "installation": "full",
-  "components": [],
-  "primitives": [],
-  "behaviors": [],
-  "hooks": [],
-  "utils": [],
-  "foundations": [],
   "themes": {
     "official": [],
     "custom": []

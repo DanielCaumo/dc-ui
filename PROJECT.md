@@ -310,14 +310,17 @@ The base package and module packages have independent package manifests, build c
 The conceptual repository structure is:
 
 ```text
+
 dc-ui/
 ├── packages/
 │   ├── dc-ui/
 │   │   ├── src/
-│   │   │   └── entries/
+│   │   │   ├── entries/
+│   │   │   └── foundations/
 │   │   ├── cli/
-│   │   ├── manifests/
-│   │   ├── themes/
+│   │   │   ├── commands/
+│   │   │   ├── templates/
+│   │   │   └── index.mjs
 │   │   ├── package.json
 │   │   └── vite.config.ts
 │   │
@@ -326,7 +329,6 @@ dc-ui/
 │   │   │   ├── primitives/
 │   │   │   ├── components/
 │   │   │   └── index.ts
-│   │   ├── manifest.json
 │   │   ├── package.json
 │   │   ├── tsconfig.build.json
 │   │   └── vite.config.ts
