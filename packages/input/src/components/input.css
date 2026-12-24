@@ -1,0 +1,175 @@
+/**
+ * DC-UI — Input
+ *
+ * Styled input component.
+ *
+ * Consumes public DC-UI foundation and semantic theme tokens.
+ */
+
+@layer components {
+  /* =========================================================
+     Root
+     ========================================================= */
+
+  .dc-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--dc-space-2);
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* =========================================================
+     Label
+     ========================================================= */
+
+  .dc-input__label {
+    color: var(--dc-color-text);
+    font-family: var(--dc-font-primary);
+    font-size: var(--dc-text-sm);
+    font-weight: var(--dc-font-medium);
+    line-height: var(--dc-leading-normal);
+  }
+
+  .dc-input__required {
+    color: var(--dc-color-danger);
+  }
+
+  /* =========================================================
+     Field
+     ========================================================= */
+
+  .dc-input__field {
+    appearance: none;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    border: var(--dc-border-default);
+    border-radius: var(--dc-radius-field);
+
+    background-color: var(--dc-color-surface);
+    color: var(--dc-color-text);
+
+    font-family: var(--dc-font-primary);
+    font-size: var(--dc-text-md);
+    font-weight: var(--dc-font-regular);
+    line-height: var(--dc-leading-normal);
+
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      outline-color 150ms ease;
+  }
+
+  .dc-input__field::placeholder {
+    color: var(--dc-color-text-muted);
+    opacity: 1;
+  }
+
+  .dc-input__field:hover:not(:disabled):not(:focus-visible) {
+    border-color: var(--dc-color-border-strong);
+  }
+
+  .dc-input__field:focus-visible {
+    border-color: var(--dc-color-focus-ring);
+    outline: 2px solid var(--dc-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* =========================================================
+     Sizes
+     ========================================================= */
+
+  .dc-input--sm .dc-input__field {
+    padding: var(--dc-space-2) var(--dc-space-3);
+    font-size: var(--dc-text-sm);
+  }
+
+  .dc-input--md .dc-input__field {
+    padding: var(--dc-space-3) var(--dc-space-4);
+    font-size: var(--dc-text-md);
+  }
+
+  .dc-input--lg .dc-input__field {
+    padding: var(--dc-space-4);
+    font-size: var(--dc-text-lg);
+  }
+
+  /* =========================================================
+     Variants
+     ========================================================= */
+
+  .dc-input--filled .dc-input__field {
+    background-color: var(--dc-color-neutral-surface);
+    border-color: transparent;
+  }
+
+  .dc-input--filled .dc-input__field:hover:not(:disabled) {
+    background-color: var(--dc-color-surface-hover);
+  }
+
+  .dc-input--filled .dc-input__field:focus-visible {
+    background-color: var(--dc-color-surface);
+    border-color: var(--dc-color-focus-ring);
+  }
+
+  /* =========================================================
+     Invalid
+     ========================================================= */
+
+  .dc-input--invalid .dc-input__field {
+    border-color: var(--dc-color-danger);
+  }
+
+  .dc-input--invalid .dc-input__field:focus-visible {
+    outline-color: var(--dc-color-danger);
+  }
+
+  .dc-input__error {
+    color: var(--dc-color-danger);
+    font-family: var(--dc-font-primary);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-leading-normal);
+  }
+
+  /* =========================================================
+     Description
+     ========================================================= */
+
+  .dc-input__description {
+    color: var(--dc-color-text-muted);
+    font-family: var(--dc-font-primary);
+    font-size: var(--dc-text-sm);
+    line-height: var(--dc-leading-normal);
+  }
+
+  /* =========================================================
+     Disabled
+     ========================================================= */
+
+  .dc-input__field:disabled {
+    background-color: var(--dc-color-surface-hover);
+    color: var(--dc-color-text-muted);
+    cursor: not-allowed;
+    border-color: var(--dc-color-border);
+  }
+
+  .dc-input--disabled .dc-input__label {
+    color: var(--dc-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  /* =========================================================
+     Read-only
+     ========================================================= */
+
+  .dc-input__field:read-only {
+    cursor: default;
+  }
+
+  .dc-input--readonly .dc-input__field {
+    background-color: var(--dc-color-surface-hover);
+  }
+}
